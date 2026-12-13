@@ -1,0 +1,4037 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BSB Baholash va Tayyor Jadval Tizimi</title>
+  <style>
+    /* ==========================================================================
+       ZAMONAVIY MAKTAB DASHBOARD DIZAYNI (100% OFFLAYN, MOBIL-BIRINCHI)
+       ========================================================================== */
+    :root {
+      --bg-page: #f4f6fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafd;
+      --bg-muted-row: #eef2f8;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #254edb;
+      --primary-hover: #1d40b8;
+      --primary-soft: #edf2ff;
+      --primary-ring: rgba(37, 78, 219, 0.16);
+      --success: #0d9488;
+      --success-soft: #f0fdfa;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --info: #2563eb;
+      --info-soft: #eff6ff;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 22px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.16);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticky yuqori boshqaruv paneli */
+    .app-header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .container-main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    @media (min-width: 640px) {
+      .container-main {
+        padding: 0 22px;
+      }
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0 10px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #254edb 0%, #3b66f5 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 78, 219, 0.24);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 19px;
+      }
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .active-class-header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: var(--primary-soft);
+      border: 1px solid #c7d6fe;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--success);
+      flex-shrink: 0;
+    }
+
+    /* 4 ta asosiy tab */
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 9px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .tab-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(37, 78, 219, 0.25);
+    }
+
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background-color: rgba(15, 23, 42, 0.08);
+      color: inherit;
+    }
+
+    .tab-btn.active .tab-badge {
+      background-color: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    /* Tezkor sinf tanlash qatori */
+    .class-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 0 12px;
+      border-top: 1px solid #eef2f6;
+    }
+
+    .class-pills-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .class-bar-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+
+    .class-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .class-pill:hover {
+      border-color: #93b0fc;
+      background-color: var(--primary-soft);
+    }
+
+    .class-pill.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Tugmalar (>=40px qulay tegish maydoni) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 9px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-0.5px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 78, 219, 0.2);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn-soft-indigo {
+      background-color: var(--primary-soft);
+      border-color: #c7d6fe;
+      color: var(--primary);
+    }
+
+    .btn-soft-indigo:hover:not(:disabled) {
+      background-color: #dfe8ff;
+    }
+
+    .btn-success {
+      background-color: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background-color: #0f766e;
+    }
+
+    .btn-danger-outline {
+      background-color: #ffffff;
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background-color: var(--danger-soft);
+    }
+
+    .btn-glass {
+      background-color: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.34);
+      color: #ffffff;
+    }
+
+    .btn-glass:hover:not(:disabled) {
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Asosiy maydon va gridlar */
+    .main-content {
+      padding: 20px 0 34px;
+    }
+
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(125deg, #1d3fc4 0%, #254edb 55%, #3b66f5 100%);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.18);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 23px;
+      }
+    }
+
+    .hero-desc {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 760px;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .card-header-bar {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .split-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 1024px) {
+      .split-grid-2 {
+        grid-template-columns: 1fr 1.15fr;
+        align-items: start;
+      }
+    }
+
+    .class-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .class-card:hover {
+      border-color: #93b0fc;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .class-card.selected {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+
+    /* Silliq ochiladigan/yopiladigan "Sinf qo'shish" akkordeoni */
+    .compact-add-bar {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+
+    .compact-add-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      background-color: var(--bg-subtle);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: background-color 0.15s ease;
+    }
+
+    .compact-add-trigger:hover {
+      background-color: var(--primary-soft);
+    }
+
+    .compact-add-trigger:focus-visible {
+      outline: none;
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+
+    .accordion-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .accordion-collapse.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .accordion-chevron {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      transition: transform 0.22s ease;
+      display: inline-block;
+    }
+
+    .compact-add-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Form elementlari */
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      min-height: 40px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background-color: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Topshiriq maksimal ballari qutichalari (1..15) */
+    .task-max-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .task-max-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .task-max-box {
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .task-max-box label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .task-max-input {
+      width: 100%;
+      min-height: 36px;
+      padding: 5px 4px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: var(--text-main);
+    }
+
+    .task-max-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-ring);
+    }
+
+    /* Statistika kartochkalari */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      margin-top: 4px;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-sub {
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    /* Gorizontal skroll + sticky dastlabki 2 ustun (№ va FIO) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+    }
+
+    .grade-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+    }
+
+    .grade-table th,
+    .grade-table td {
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 8px 7px;
+      vertical-align: middle;
+      background-color: #ffffff;
+    }
+
+    .grade-table th:first-child,
+    .grade-table td:first-child {
+      border-left: 1px solid var(--border-color);
+    }
+
+    .grade-table thead th {
+      border-top: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .sticky-col-1 {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      min-width: 44px;
+      width: 44px;
+      text-align: center;
+    }
+
+    .sticky-col-2 {
+      position: sticky;
+      left: 44px;
+      z-index: 3;
+      min-width: 168px;
+      max-width: 220px;
+      box-shadow: 2px 0 6px rgba(15, 23, 42, 0.05);
+    }
+
+    thead .sticky-col-1,
+    thead .sticky-col-2 {
+      background-color: var(--bg-subtle);
+      z-index: 5;
+    }
+
+    .score-input {
+      width: 58px;
+      min-height: 38px;
+      padding: 6px 4px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background-color: #ffffff;
+      color: var(--text-main);
+      transition: all 0.12s ease;
+    }
+
+    .score-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+      box-shadow: 0 0 0 2px var(--primary-ring);
+    }
+
+    .score-input.invalid-score {
+      border-color: var(--danger);
+      background-color: var(--danger-soft);
+      color: #991b1b;
+    }
+
+    /* Baho nishonlari (5, 4, 3, 2) */
+    .grade-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .grade-5 {
+      background-color: var(--success-soft);
+      color: #0f766e;
+      border: 1px solid #99f6e4;
+    }
+
+    .grade-4 {
+      background-color: var(--info-soft);
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .grade-3 {
+      background-color: var(--warning-soft);
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .grade-2 {
+      background-color: var(--danger-soft);
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .grade-empty {
+      background-color: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Rasmiy tayyor jadval uslubi */
+    .official-sheet {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .official-title-box {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .official-title-box h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .official-meta {
+      margin-top: 5px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .official-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12px;
+      color: #0f172a;
+    }
+
+    .official-table th,
+    .official-table td {
+      border-right: 1px solid #1e293b;
+      border-bottom: 1px solid #1e293b;
+      padding: 6px 5px;
+      background-color: #ffffff;
+    }
+
+    .official-table th:first-child,
+    .official-table td:first-child {
+      border-left: 1px solid #1e293b;
+    }
+
+    .official-table thead th {
+      border-top: 1px solid #1e293b;
+      background-color: #f8fafc;
+      font-weight: 700;
+      text-align: center;
+      white-space: pre-line;
+    }
+
+    .official-table .sticky-col-1,
+    .official-table .sticky-col-2 {
+      background-color: #ffffff;
+    }
+
+    .official-table thead .sticky-col-1,
+    .official-table thead .sticky-col-2 {
+      background-color: #f8fafc;
+    }
+
+    .max-ball-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .avg-row td {
+      background-color: var(--bg-muted-row) !important;
+      font-weight: 800;
+    }
+
+    /* 3 qatorli rasmiy imzo bloki */
+    .signature-block {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .signature-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .signature-role {
+      min-width: 250px;
+      font-weight: 700;
+    }
+
+    .signature-line {
+      flex: 1;
+      min-width: 220px;
+      text-align: right;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    /* Pastki footer kartochka */
+    .app-footer {
+      margin-top: 26px;
+      padding-bottom: 24px;
+    }
+
+    .footer-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+      border: 1px solid #d5e0fc;
+      border-radius: var(--radius-lg);
+      padding: 15px 20px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: var(--primary-soft);
+      border: 1px solid #c7d6fe;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .footer-creator {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .footer-creator span {
+      color: var(--primary);
+    }
+
+    /* Modallar */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 60;
+    }
+
+    .modal-panel {
+      background-color: #ffffff;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 480px;
+      overflow: hidden;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-panel.modal-lg {
+      max-width: 1040px;
+    }
+
+    .modal-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-footer {
+      padding: 13px 20px;
+      border-top: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Toast xabarnoma */
+    .toast-container {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast-item {
+      padding: 11px 15px;
+      border-radius: var(--radius-md);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      animation: toastSlideIn 0.2s ease;
+    }
+
+    .toast-success { background-color: var(--success); }
+    .toast-error { background-color: var(--danger); }
+    .toast-info { background-color: #1e293b; }
+
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Chop etish (Print) sozlamalari */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 10mm;
+      }
+
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      .no-print,
+      .app-header,
+      .app-footer,
+      .toast-container {
+        display: none !important;
+      }
+
+      .main-content {
+        padding: 0 !important;
+      }
+
+      .official-sheet {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .sticky-col-1,
+      .sticky-col-2 {
+        position: static !important;
+        box-shadow: none !important;
+      }
+
+      .official-table {
+        font-size: 11px !important;
+      }
+
+      .official-table th,
+      .official-table td {
+        padding: 4px 4px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== STICKY YUQORI PANEL ==================== -->
+  <header class="app-header no-print">
+    <div class="container-main">
+      <div class="header-top">
+        <div class="brand-box">
+          <div class="brand-logo">BSB</div>
+          <div>
+            <h1 class="brand-title">BSB Baholash va Tayyor Jadval Tizimi</h1>
+            <p class="brand-subtitle">1–15 topshiriq • Qo‘lda maksimal ball (1–100) • 5 / 4 / 3 / 2 mezon • Offlayn xotira</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div id="header-active-class-pill" class="active-class-header-pill" title="Faol sinf">
+            <span class="status-dot"></span>
+            <span id="header-active-class-text">Sinf tanlanmagan</span>
+          </div>
+          <button type="button" onclick="exportBackupJson()" class="btn btn-sm btn-secondary">
+            JSON Zaxira
+          </button>
+          <button type="button" onclick="triggerImportJson()" class="btn btn-sm btn-soft-indigo">
+            Tiklash
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 ta asosiy tab -->
+      <nav class="tabs-bar" aria-label="Asosiy bo‘limlar">
+        <button type="button" id="tab-classes" onclick="switchView('classes')" class="tab-btn active">
+          <span>Sinflar</span>
+        </button>
+        <button type="button" id="tab-workspace" onclick="switchView('workspace')" class="tab-btn">
+          <span>Ball kiritish</span>
+        </button>
+        <button type="button" id="tab-report" onclick="switchView('report')" class="tab-btn">
+          <span>Tayyor jadval</span>
+        </button>
+        <button type="button" id="tab-saved" onclick="switchView('saved')" class="tab-btn">
+          <span>Saqlangan BSBlar</span>
+          <span id="saved-count-badge" class="tab-badge tabular-nums">0</span>
+        </button>
+      </nav>
+
+      <!-- Tezkor sinf tanlash qatori -->
+      <div class="class-bar">
+        <div class="class-pills-wrap">
+          <span class="class-bar-label">Sinflar:</span>
+          <div id="class-pills" class="class-pills-wrap"></div>
+        </div>
+        <button type="button" id="top-toggle-new-class-btn" onclick="toggleNewClassSection()" class="btn btn-sm btn-soft-indigo" aria-expanded="false">
+          + Sinf qo‘shish
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ASOSIY BO'LIMLAR ==================== -->
+  <main class="container-main main-content">
+    <!-- 1-BO'LIM: SINFLAR -->
+    <section id="view-classes" class="section-stack">
+      <div class="hero-banner">
+        <div>
+          <span class="hero-tag">Sinflar va topshiriqlar boshqaruvi</span>
+          <h2 class="hero-title">Sinflar, topshiriqlar (1–15) va o‘quvchilar ro‘yxati</h2>
+          <p class="hero-desc">
+            Sinf tanlang, har bir topshiriq uchun maksimal ballni (1–100) qo‘lda kiriting va o‘quvchilar ro‘yxatini tartiblang. Barcha o‘zgarishlar qurilmangizda avtomatik saqlanadi.
+          </p>
+        </div>
+        <div class="no-print" style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" onclick="addDemoClass()" class="btn btn-glass">
+            + Namuna sinf qo‘shish
+          </button>
+        </div>
+      </div>
+
+      <!-- YIG'ILADIGAN "SINF QO'SHISH" PANELI (STANDART HOLATDA YOPIQ) -->
+      <div class="compact-add-bar no-print">
+        <button
+          type="button"
+          id="toggle-new-class-btn"
+          onclick="toggleNewClassSection()"
+          class="compact-add-trigger"
+          aria-expanded="false"
+          aria-controls="new-class-collapsible-card"
+        >
+          <span style="display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;color:var(--text-main);">
+            <span id="new-class-btn-badge" style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--primary);color:#fff;font-size:15px;">+</span>
+            <span id="new-class-btn-label">+ Sinf qo‘shish</span>
+          </span>
+          <span id="new-class-chevron" class="accordion-chevron">▼</span>
+        </button>
+
+        <div id="new-class-collapsible-card" class="accordion-collapse">
+          <div class="accordion-inner">
+            <form onsubmit="createNewClass(event)" style="padding:16px 18px;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--border-color);">
+              <div class="form-grid-2" style="grid-template-columns:repeat(auto-fit, minmax(165px, 1fr));">
+                <div>
+                  <label for="new-class-name" class="form-label">Sinf nomi *</label>
+                  <input id="new-class-name" type="text" required class="form-input" placeholder="Masalan: 6-A" />
+                </div>
+                <div>
+                  <label for="new-class-subject" class="form-label">Fan nomi *</label>
+                  <input id="new-class-subject" type="text" required class="form-input" placeholder="Masalan: Matematika" />
+                </div>
+                <div>
+                  <label for="new-class-bsb-num" class="form-label">Nechanchi BSB (1–10)</label>
+                  <select id="new-class-bsb-num" class="form-select">
+                    <option value="1">1-BSB</option>
+                    <option value="2">2-BSB</option>
+                    <option value="3">3-BSB</option>
+                    <option value="4" selected>4-BSB</option>
+                    <option value="5">5-BSB</option>
+                    <option value="6">6-BSB</option>
+                    <option value="7">7-BSB</option>
+                    <option value="8">8-BSB</option>
+                    <option value="9">9-BSB</option>
+                    <option value="10">10-BSB</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-2" style="grid-template-columns:repeat(auto-fit, minmax(165px, 1fr));">
+                <div>
+                  <label for="new-class-quarter" class="form-label">Chorak (1–4)</label>
+                  <select id="new-class-quarter" class="form-select">
+                    <option value="1-chorak" selected>1-chorak</option>
+                    <option value="2-chorak">2-chorak</option>
+                    <option value="3-chorak">3-chorak</option>
+                    <option value="4-chorak">4-chorak</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="new-class-year" class="form-label">O‘quv yili</label>
+                  <input id="new-class-year" type="text" value="2026–2027" class="form-input" placeholder="2026–2027" />
+                </div>
+                <div>
+                  <label for="new-class-school" class="form-label">Maktab</label>
+                  <input id="new-class-school" type="text" value="21-maktab" class="form-input" />
+                </div>
+              </div>
+
+              <div>
+                <label for="new-class-students" class="form-label">O‘quvchilar ro‘yxati (har qatorda bitta F.I.Sh. yoki qo‘lda qo‘shish)</label>
+                <textarea id="new-class-students" rows="3" class="form-textarea" placeholder="Abdullayev Azizbek&#10;Karimova Madina&#10;Rustamov Sardor"></textarea>
+              </div>
+
+              <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+                <button type="button" onclick="toggleNewClassSection(false)" class="btn btn-sm btn-secondary">Yopish</button>
+                <button type="submit" class="btn btn-sm btn-primary">Sinfni yaratish</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sinflar kartochkalari -->
+      <div id="classes-grid" class="cards-grid"></div>
+
+      <!-- Tanlangan sinf sozlamalari (1-15 topshiriq, qo'lda maks ball va o'quvchilar) -->
+      <div id="class-management-panel" class="split-grid-2"></div>
+    </section>
+
+    <!-- 2-BO'LIM: BALL KIRITISH -->
+    <section id="view-workspace" class="section-stack hidden">
+      <div class="surface-card" style="padding:16px 18px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <div id="workspace-class-badge" style="font-size:12px;font-weight:700;color:var(--primary);"></div>
+            <h2 id="workspace-title" style="margin:2px 0 0;font-size:20px;font-weight:800;"></h2>
+            <p id="workspace-subtitle" class="tabular-nums" style="margin:3px 0 0;font-size:12px;color:var(--text-muted);"></p>
+          </div>
+
+          <div class="no-print" style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" onclick="openSaveBsbModal()" class="btn btn-success">
+              BSBni saqlash
+            </button>
+            <button type="button" onclick="switchView('report')" class="btn btn-primary">
+              Tayyor jadvalga o‘tish →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistika kartochkalari -->
+      <div id="workspace-stats" class="stats-grid tabular-nums"></div>
+
+      <!-- Tezkor amallar paneli -->
+      <div class="surface-card no-print" style="padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <span style="font-size:12px;font-weight:700;color:var(--text-muted);">Tezkor amallar:</span>
+          <button type="button" onclick="fillZerosForEmpty()" class="btn btn-sm btn-soft-indigo">
+            0 bilan to‘ldirish
+          </button>
+          <button type="button" onclick="fillDemoScores()" class="btn btn-sm btn-secondary">
+            Namuna ballar
+          </button>
+          <button type="button" onclick="clearAllScoresConfirm()" class="btn btn-sm btn-danger-outline">
+            Tozalash
+          </button>
+        </div>
+        <div class="tabular-nums" style="font-size:12px;color:var(--text-muted);">
+          Mezon: <b>5</b> (≥85%) • <b>4</b> (70–84.9%) • <b>3</b> (55–69.9%) • <b>2</b> (&lt;55%)
+        </div>
+      </div>
+
+      <!-- Ball kiritish jadvali -->
+      <div class="surface-card" style="overflow:hidden;">
+        <div class="card-header-bar">
+          <div>
+            <h3 style="margin:0;font-size:15px;font-weight:800;">O‘quvchilar ballari jadvali</h3>
+            <p style="margin:2px 0 0;font-size:12px;color:var(--text-muted);">
+              <code>Enter</code> yoki <code>↑ / ↓</code> tugmalari bilan harakatlaning • Diapazon: <code>0..maks</code>.
+            </p>
+          </div>
+          <span id="workspace-max-summary" class="tabular-nums" style="font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-soft);padding:6px 12px;border-radius:999px;"></span>
+        </div>
+        <div id="workspace-table-wrap" class="table-wrap tabular-nums"></div>
+      </div>
+    </section>
+
+    <!-- 3-BO'LIM: TAYYOR RASMIY JADVAL -->
+    <section id="view-report" class="section-stack hidden">
+      <div class="surface-card no-print" style="padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <span style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--primary);">Rasmiy hisobot varaqasi</span>
+          <h2 style="margin:2px 0 0;font-size:19px;font-weight:800;">Tayyor BSB baholash jadvali</h2>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--text-muted);">
+            1 sahifaga mos albom `.XLS` yuklash, `CSV` eksport, `Nusxalash`, alohida `Chop etish` va to‘g‘ridan-to‘g‘ri `PDF` yuklash.
+          </p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" onclick="downloadReportXls()" class="btn btn-success">
+            Excel (.XLS) yuklash
+          </button>
+          <button type="button" onclick="downloadReportCsv()" class="btn btn-secondary">
+            CSV yuklash
+          </button>
+          <button type="button" onclick="copyReportForOffice()" class="btn btn-secondary">
+            Nusxalash
+          </button>
+          <button type="button" onclick="triggerPrintReport()" class="btn btn-primary">
+            Chop etish
+          </button>
+          <button type="button" onclick="downloadReportPdf()" class="btn btn-soft-indigo">
+            PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 qatorli imzo blokiga F.I.Sh. kiritish -->
+      <div class="surface-card no-print" style="padding:14px 18px;">
+        <div class="form-grid-2" style="grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));">
+          <div>
+            <label for="sig-teacher-name" class="form-label">O‘qituvchi (F.I.Sh., ixtiyoriy)</label>
+            <input id="sig-teacher-name" type="text" class="form-input" placeholder="Masalan: Farhodov Azizbek" oninput="updateSignaturesLive()" />
+          </div>
+          <div>
+            <label for="sig-method-name" class="form-label">Metod birlashma rahbari (F.I.Sh., ixtiyoriy)</label>
+            <input id="sig-method-name" type="text" class="form-input" placeholder="Masalan: Toshmatova D.B." oninput="updateSignaturesLive()" />
+          </div>
+          <div>
+            <label for="sig-deputy-name" class="form-label">O‘IBDO‘ / Direktor o‘rinbosari (F.I.Sh., ixtiyoriy)</label>
+            <input id="sig-deputy-name" type="text" class="form-input" placeholder="Masalan: Karimov A.A." oninput="updateSignaturesLive()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Tayyor jadval ko'rinishi -->
+      <div id="report-sheet-container" class="official-sheet tabular-nums"></div>
+    </section>
+
+    <!-- 4-BO'LIM: SAQLANGAN BSBlar VA JSON ZAXIRA -->
+    <section id="view-saved" class="section-stack hidden">
+      <div class="surface-card" style="padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <span style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--primary);">Arxiv va ma’lumotlar xavfsizligi</span>
+          <h2 style="margin:2px 0 0;font-size:19px;font-weight:800;">Saqlangan BSB nusxalari va JSON zaxira</h2>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--text-muted);">
+            Saqlangan BSB nusxalarini ko‘ring, sinfga qaytaring, `&lt;Sinf&gt;_&lt;N&gt;-BSB.xls` / `.CSV` yuklang yoki JSON zaxira yarating.
+          </p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" onclick="openSaveBsbModal()" class="btn btn-primary">
+            + Joriy BSBni saqlash
+          </button>
+          <button type="button" onclick="exportBackupJson()" class="btn btn-secondary">
+            JSON Zaxira yuklash
+          </button>
+          <button type="button" onclick="triggerImportJson()" class="btn btn-soft-indigo">
+            JSON dan tiklash
+          </button>
+          <button type="button" onclick="resetAllDataConfirm()" class="btn btn-danger-outline">
+            Barchasini tozalash
+          </button>
+          <input id="import-json-file" type="file" accept=".json,application/json" class="hidden" onchange="handleImportJson(event)" />
+        </div>
+      </div>
+
+      <div id="saved-bsbs-list" class="cards-grid tabular-nums"></div>
+    </section>
+
+    <!-- PASTKI FOOTER KARTOCHKA -->
+    <footer class="app-footer">
+      <div class="footer-card">
+        <div class="footer-badge">
+          <span>★</span>
+          <span>BSB baholash va tahlil tizimi</span>
+        </div>
+        <div class="footer-creator">
+          Dastur yaratuvchisi: <span>21-maktab o‘qituvchisi Farhodov Azizbek</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== MODAL 1: BSB NUSXASINI SAQLASH ==================== -->
+  <div id="save-bsb-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="save-bsb-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="save-bsb-modal-title" style="margin:0;font-size:16px;font-weight:800;">BSB nusxasini arxivga saqlash</h3>
+        <button type="button" onclick="closeSaveBsbModal()" class="btn btn-sm btn-secondary">✕</button>
+      </div>
+      <form onsubmit="confirmSaveBsbSnapshot(event)">
+        <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <label for="snapshot-title-input" class="form-label">BSB nusxasi nomi *</label>
+            <input id="snapshot-title-input" type="text" required class="form-input" placeholder="Masalan: 6-A Matematika — 4-BSB" />
+          </div>
+          <div>
+            <label for="snapshot-note-input" class="form-label">Izoh (ixtiyoriy)</label>
+            <input id="snapshot-note-input" type="text" class="form-input" placeholder="Masalan: Asosiy tekshiruv natijasi" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" onclick="closeSaveBsbModal()" class="btn btn-secondary">Bekor qilish</button>
+          <button type="submit" class="btn btn-success">Arxivga saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: SAQLANGAN BSB NI KO'RISH ==================== -->
+  <div id="view-saved-bsb-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="view-saved-bsb-title">
+    <div class="modal-panel modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="view-saved-bsb-title" style="margin:0;font-size:16px;font-weight:800;">Saqlangan BSB</h3>
+          <p id="view-saved-bsb-meta" style="margin:2px 0 0;font-size:12px;color:var(--text-muted);"></p>
+        </div>
+        <button type="button" onclick="closeViewSavedBsbModal()" class="btn btn-sm btn-secondary">Yopish ✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="view-saved-bsb-content" class="official-sheet tabular-nums"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="modal-reload-to-class-btn" class="btn btn-soft-indigo">Sinfga qayta yuklash</button>
+        <button type="button" id="modal-download-xls-btn" class="btn btn-success">Excel (.XLS) yuklash</button>
+        <button type="button" id="modal-download-csv-btn" class="btn btn-secondary">CSV yuklash</button>
+        <button type="button" id="modal-copy-btn" class="btn btn-secondary">Nusxalash</button>
+        <button type="button" id="modal-print-btn" class="btn btn-primary">Chop etish</button>
+        <button type="button" id="modal-pdf-btn" class="btn btn-soft-indigo">PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: TASDIQLASH OYNASI ==================== -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-panel" style="max-width:420px;">
+      <div class="modal-header">
+        <h3 id="confirm-modal-title" style="margin:0;font-size:16px;font-weight:800;">Tasdiqlash</h3>
+        <button type="button" onclick="closeConfirmModal()" class="btn btn-sm btn-secondary">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message" style="margin:0;font-size:14px;color:var(--text-main);"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" onclick="closeConfirmModal()" class="btn btn-secondary">Bekor qilish</button>
+        <button type="button" id="confirm-modal-ok-btn" class="btn" style="background:var(--danger);color:#fff;border-color:var(--danger);">Tasdiqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST XABARNOMALAR -->
+  <div id="toast-container" class="toast-container no-print"></div>
+
+  <script>
+    /* ========================================================================
+       DOIMIY XOTIRA KALITI VA KONSTANTALAR (v12)
+       ======================================================================== */
+    const STORAGE_KEY = 'bsb_gradebook_uz_v12';
+    const MIN_TASKS = 1;
+    const MAX_TASKS = 15;
+    const MIN_TASK_MAX_SCORE = 1;
+    const MAX_TASK_MAX_SCORE = 100;
+    const DEFAULT_TASK_MAX = [2, 2, 2, 2, 2];
+
+    let appState = {
+      activeView: 'classes',
+      activeClassId: null,
+      classes: [],
+      savedBsbs: [],
+      signatures: {
+        teacher: '',
+        methodist: '',
+        deputy: ''
+      }
+    };
+
+    let pendingConfirmCallback = null;
+    let activeViewingSnapshotId = null;
+
+    /* ========================================================================
+       YORDAMCHI FUNKSIYALAR VA <Sinf>_<N>-BSB NOMLASH QOIDASI
+       ======================================================================== */
+    function uid() {
+      return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function cleanStudentName(line) {
+      return String(line ?? '')
+        .replace(/^\s*\d+[\).\-\s]+/, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function roundNum(num, digits = 1) {
+      const factor = Math.pow(10, digits);
+      return Math.round((num + Number.EPSILON) * factor) / factor;
+    }
+
+    function formatDecimalUz(num, digits = 1) {
+      if (num === null || num === undefined || Number.isNaN(Number(num))) return '—';
+      const rounded = roundNum(Number(num), digits);
+      return rounded.toFixed(digits).replace('.', ',');
+    }
+
+    function clampTaskMaxScore(rawVal, fallback = 2) {
+      const parsed = parseFloat(String(rawVal ?? '').replace(',', '.'));
+      if (!Number.isFinite(parsed)) return fallback;
+      const clamped = Math.max(MIN_TASK_MAX_SCORE, Math.min(MAX_TASK_MAX_SCORE, parsed));
+      return roundNum(clamped, 2);
+    }
+
+    function parseBsbNumber(bsbNumber, bsbTitle = '') {
+      const direct = parseInt(String(bsbNumber ?? '').replace(/\D+/g, ''), 10);
+      if (Number.isFinite(direct) && direct >= 1 && direct <= 10) return direct;
+      if (Number.isFinite(direct) && direct > 10) return 10;
+      const fromTitle = parseInt(String(bsbTitle ?? '').match(/\d+/)?.[0] || '', 10);
+      if (Number.isFinite(fromTitle) && fromTitle >= 1) return Math.min(10, fromTitle);
+      return 4;
+    }
+
+    function sanitizeFileToken(text, fallback = 'Sinf') {
+      const cleaned = String(text ?? '')
+        .trim()
+        .replace(/\s+/g, '-')
+        .replace(/[\\/:*?"<>|]+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '');
+      return cleaned || fallback;
+    }
+
+    function buildClassBsbBaseName(model) {
+      const classToken = sanitizeFileToken(model?.name || 'Sinf', 'Sinf');
+      const bsbNum = parseBsbNumber(model?.bsbNumber, model?.bsbTitle);
+      return `${classToken}_${bsbNum}-BSB`;
+    }
+
+    function toPdfSafeText(input) {
+      const str = String(input ?? '')
+        .replace(/[\u2018\u2019\u02BC`']/g, "'")
+        .replace(/[\u201C\u201D]/g, '"')
+        .replace(/\u2014/g, '-')
+        .replace(/\u2013/g, '-')
+        .replace(/\u2026/g, '...')
+        .replace(/\u2012/g, '-');
+
+      const cyrToLat = {
+        'А': 'A', 'а': 'a', 'Б': 'B', 'б': 'b', 'В': 'V', 'в': 'v', 'Г': 'G', 'г': 'g',
+        'Д': 'D', 'д': 'd', 'Е': 'E', 'е': 'e', 'Ё': 'Yo', 'ё': 'yo', 'Ж': 'J', 'ж': 'j',
+        'З': 'Z', 'з': 'z', 'И': 'I', 'и': 'i', 'Й': 'Y', 'й': 'y', 'К': 'K', 'к': 'k',
+        'Л': 'L', 'л': 'l', 'М': 'M', 'м': 'm', 'Н': 'N', 'н': 'n', 'О': 'O', 'о': 'o',
+        'П': 'P', 'п': 'p', 'Р': 'R', 'р': 'r', 'С': 'S', 'с': 's', 'Т': 'T', 'т': 't',
+        'У': 'U', 'у': 'u', 'Ф': 'F', 'ф': 'f', 'Х': 'X', 'х': 'x', 'Ц': 'Ts', 'ц': 'ts',
+        'Ч': 'Ch', 'ч': 'ch', 'Ш': 'Sh', 'ш': 'sh', 'Ъ': "'", 'ъ': "'", 'Ы': 'I', 'ы': 'i',
+        'Ь': '', 'ь': '', 'Э': 'E', 'э': 'e', 'Ю': 'Yu', 'ю': 'yu', 'Я': 'Ya', 'я': 'ya',
+        'Ў': "O'", 'ў': "o'", 'Қ': 'Q', 'қ': 'q', 'Ғ': "G'", 'ғ': "g'", 'Ҳ': 'H', 'ҳ': 'h'
+      };
+
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        if (Object.prototype.hasOwnProperty.call(cyrToLat, ch)) {
+          out += cyrToLat[ch];
+        } else {
+          const code = ch.charCodeAt(0);
+          if ((code >= 32 && code <= 126) || (code >= 160 && code <= 255)) {
+            out += ch;
+          } else {
+            out += ' ';
+          }
+        }
+      }
+      return out;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = `toast-item toast-${type}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        el.style.transition = 'all 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 2800);
+    }
+
+    /* ========================================================================
+       BAHOLASH MEZONI: 5 (>=85%), 4 (70–84.9%), 3 (55–69.9%), 2 (<55%)
+       ======================================================================== */
+    function calculateGradeFromPercent(percent) {
+      if (percent === null || percent === undefined || Number.isNaN(percent)) {
+        return { grade: null, label: '—', cssClass: 'grade-empty' };
+      }
+      const p = roundNum(percent, 1);
+      if (p >= 85) return { grade: 5, label: '5', cssClass: 'grade-5' };
+      if (p >= 70) return { grade: 4, label: '4', cssClass: 'grade-4' };
+      if (p >= 55) return { grade: 3, label: '3', cssClass: 'grade-3' };
+      return { grade: 2, label: '2', cssClass: 'grade-2' };
+    }
+
+    function getTotalMaxScore(cls) {
+      if (!cls || !Array.isArray(cls.taskMaxScores)) return 0;
+      return cls.taskMaxScores.reduce((sum, val) => {
+        const n = Number(val);
+        return sum + (Number.isFinite(n) && n > 0 ? n : 0);
+      }, 0);
+    }
+
+    function evaluateStudent(student, cls) {
+      const taskCount = cls.taskMaxScores.length;
+      const maxTotal = getTotalMaxScore(cls);
+      let hasAnyScore = false;
+      let totalScore = 0;
+
+      for (let i = 0; i < taskCount; i++) {
+        const s = student.scores?.[i];
+        if (s !== null && s !== undefined && s !== '' && Number.isFinite(Number(s))) {
+          hasAnyScore = true;
+          totalScore += Number(s);
+        }
+      }
+
+      totalScore = roundNum(totalScore, 2);
+      const percent = hasAnyScore && maxTotal > 0 ? roundNum((totalScore / maxTotal) * 100, 1) : null;
+      const gradeInfo = hasAnyScore ? calculateGradeFromPercent(percent) : { grade: null, label: '—', cssClass: 'grade-empty' };
+
+      return {
+        hasAnyScore,
+        totalScore,
+        maxTotal,
+        percent,
+        grade: gradeInfo.grade,
+        gradeLabel: gradeInfo.label,
+        gradeCss: gradeInfo.cssClass
+      };
+    }
+
+    /* ========================================================================
+       MA'LUMOTLARNI NORMALIZATSIYA VA SAQLASH (bsb_gradebook_uz_v12)
+       ======================================================================== */
+    function normalizeClass(raw) {
+      const maxArr = Array.isArray(raw?.taskMaxScores) && raw.taskMaxScores.length > 0
+        ? raw.taskMaxScores.slice(0, MAX_TASKS).map((v) => clampTaskMaxScore(v, 2))
+        : [...DEFAULT_TASK_MAX];
+
+      const taskCount = maxArr.length;
+      const bsbNum = parseBsbNumber(raw?.bsbNumber, raw?.bsbTitle);
+      const bsbTitle = `${bsbNum}-BSB`;
+
+      const students = Array.isArray(raw?.students)
+        ? raw.students
+            .map((st) => {
+              const name = cleanStudentName(st?.name || '');
+              if (!name) return null;
+              const scores = [];
+              for (let i = 0; i < taskCount; i++) {
+                const rawScore = Array.isArray(st?.scores) ? st.scores[i] : null;
+                if (rawScore === null || rawScore === undefined || rawScore === '') {
+                  scores.push(null);
+                } else {
+                  const num = Number(rawScore);
+                  scores.push(Number.isFinite(num) ? roundNum(num, 2) : null);
+                }
+              }
+              return {
+                id: st?.id || uid(),
+                name,
+                scores
+              };
+            })
+            .filter(Boolean)
+        : [];
+
+      return {
+        id: raw?.id || uid(),
+        name: String(raw?.name || 'Sinf').trim(),
+        subject: String(raw?.subject || 'Fan').trim(),
+        bsbNumber: bsbNum,
+        bsbTitle,
+        quarter: String(raw?.quarter || '1-chorak').trim(),
+        schoolYear: String(raw?.schoolYear || '2026–2027').trim(),
+        school: String(raw?.school || '21-maktab').trim(),
+        taskMaxScores: maxArr,
+        students
+      };
+    }
+
+    function createSampleClassData(index = 1) {
+      const names = [
+        'Abdullayev Azizbek',
+        'Karimova Madina',
+        'Rustamov Sardor',
+        'Toshmatova Dilnoza',
+        'Xolmatov Javohir',
+        'Ismoilova Rayhona'
+      ];
+      const maxScores = [2, 3, 2, 3];
+      const sampleScores = [
+        [2, 3, 2, 3],
+        [2, 2, 2, 2],
+        [1.5, 2, 1.5, 2],
+        [2, 3, 1.5, 2.5],
+        [1, 1.5, 1, 1.5],
+        [2, 2.5, 2, 3]
+      ];
+      const bsbNum = 4;
+
+      return normalizeClass({
+        id: uid(),
+        name: `${5 + index}-A`,
+        subject: 'Matematika',
+        bsbNumber: bsbNum,
+        bsbTitle: `${bsbNum}-BSB`,
+        quarter: '1-chorak',
+        schoolYear: '2026–2027',
+        school: '21-maktab',
+        taskMaxScores: maxScores,
+        students: names.map((nm, idx) => ({
+          id: uid(),
+          name: nm,
+          scores: sampleScores[idx]
+        }))
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        showToast('Xotiraga saqlashda xatolik yuz berdi', 'error');
+      }
+    }
+
+    function migrateFromPreviousVersionIfNeeded() {
+      const prevKeys = ['bsb_gradebook_uz_v11', 'bsb_gradebook_uz_v10', 'bsb_gradebook_uz_v9'];
+      for (const k of prevKeys) {
+        try {
+          const oldRaw = localStorage.getItem(k);
+          if (oldRaw) {
+            return JSON.parse(oldRaw);
+          }
+        } catch (_) {
+          // davom etiladi
+        }
+      }
+      return null;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : migrateFromPreviousVersionIfNeeded();
+        if (parsed) {
+          appState.activeView = ['classes', 'workspace', 'report', 'saved'].includes(parsed.activeView)
+            ? parsed.activeView
+            : 'classes';
+          appState.classes = Array.isArray(parsed.classes)
+            ? parsed.classes.map(normalizeClass)
+            : [];
+          appState.savedBsbs = Array.isArray(parsed.savedBsbs) ? parsed.savedBsbs : [];
+          appState.signatures = {
+            teacher: String(parsed.signatures?.teacher || ''),
+            methodist: String(parsed.signatures?.methodist || ''),
+            deputy: String(parsed.signatures?.deputy || '')
+          };
+
+          if (appState.classes.length > 0) {
+            const exists = appState.classes.some((c) => c.id === parsed.activeClassId);
+            appState.activeClassId = exists ? parsed.activeClassId : appState.classes[0].id;
+          } else {
+            appState.activeClassId = null;
+          }
+          if (!raw) saveState();
+          syncSignatureInputs();
+          return;
+        }
+      } catch (err) {
+        // standart namuna yaratiladi
+      }
+
+      const firstSample = createSampleClassData(1);
+      appState.classes = [firstSample];
+      appState.activeClassId = firstSample.id;
+      appState.savedBsbs = [];
+      saveState();
+      syncSignatureInputs();
+    }
+
+    function syncSignatureInputs() {
+      const t = document.getElementById('sig-teacher-name');
+      const m = document.getElementById('sig-method-name');
+      const d = document.getElementById('sig-deputy-name');
+      if (t) t.value = appState.signatures.teacher || '';
+      if (m) m.value = appState.signatures.methodist || '';
+      if (d) d.value = appState.signatures.deputy || '';
+    }
+
+    function getActiveClass() {
+      if (!Array.isArray(appState.classes) || appState.classes.length === 0) return null;
+      return appState.classes.find((c) => c.id === appState.activeClassId) || appState.classes[0];
+    }
+
+    /* ========================================================================
+       NAVIGATSIYA VA HEADER SINXRONIZATSIYASI
+       ======================================================================== */
+    function switchView(viewName) {
+      const valid = ['classes', 'workspace', 'report', 'saved'];
+      appState.activeView = valid.includes(viewName) ? viewName : 'classes';
+      saveState();
+
+      valid.forEach((v) => {
+        const sec = document.getElementById(`view-${v}`);
+        const tab = document.getElementById(`tab-${v}`);
+        if (sec) sec.classList.toggle('hidden', v !== appState.activeView);
+        if (tab) tab.classList.toggle('active', v === appState.activeView);
+      });
+
+      renderAll();
+    }
+
+    function updateSavedBadgeCount() {
+      const badge = document.getElementById('saved-count-badge');
+      if (badge) badge.textContent = String(appState.savedBsbs.length);
+    }
+
+    function updateHeaderActivePill() {
+      const textEl = document.getElementById('header-active-class-text');
+      const cls = getActiveClass();
+      if (!textEl) return;
+      if (!cls) {
+        textEl.textContent = 'Sinf tanlanmagan';
+      } else {
+        textEl.textContent = `${cls.name} • ${cls.subject} (${cls.bsbTitle})`;
+      }
+    }
+
+    function renderClassPills() {
+      const container = document.getElementById('class-pills');
+      if (!container) return;
+      if (appState.classes.length === 0) {
+        container.innerHTML = '<span style="font-size:12px;color:var(--text-light);">Sinf mavjud emas</span>';
+        return;
+      }
+
+      container.innerHTML = appState.classes
+        .map((cls) => {
+          const isActive = cls.id === appState.activeClassId;
+          return `<button type="button" onclick="selectClass('${escapeHtml(cls.id)}', false)" class="class-pill ${isActive ? 'active' : ''}">
+            <span>${escapeHtml(cls.name)}</span>
+            <span style="opacity:0.82;">• ${escapeHtml(cls.bsbTitle)}</span>
+          </button>`;
+        })
+        .join('');
+    }
+
+    function renderAll() {
+      updateSavedBadgeCount();
+      updateHeaderActivePill();
+      renderClassPills();
+
+      if (appState.activeView === 'classes') {
+        renderClassesGrid();
+        renderClassManagementPanel();
+      } else if (appState.activeView === 'workspace') {
+        renderWorkspace();
+      } else if (appState.activeView === 'report') {
+        renderReportView();
+      } else if (appState.activeView === 'saved') {
+        renderSavedBsbsList();
+      }
+    }
+
+    /* ========================================================================
+       1-BO'LIM: SINFLAR, YIG'ILADIGAN PANEL, 1-15 TOPSHIRIQ, O'QUVCHILAR
+       ======================================================================== */
+    function toggleNewClassSection(forceOpen) {
+      if (appState.activeView !== 'classes') {
+        switchView('classes');
+      }
+      const panel = document.getElementById('new-class-collapsible-card');
+      const triggerBtn = document.getElementById('toggle-new-class-btn');
+      const topBtn = document.getElementById('top-toggle-new-class-btn');
+      const badgeEl = document.getElementById('new-class-btn-badge');
+      const labelEl = document.getElementById('new-class-btn-label');
+      if (!panel) return;
+
+      const isCurrentlyOpen = panel.classList.contains('is-open');
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !isCurrentlyOpen;
+
+      if (shouldOpen) {
+        document.getElementById('new-class-name').value = '';
+        document.getElementById('new-class-subject').value = '';
+        document.getElementById('new-class-bsb-num').value = '4';
+        document.getElementById('new-class-quarter').value = '1-chorak';
+        document.getElementById('new-class-year').value = appState.classes[0]?.schoolYear || '2026–2027';
+        document.getElementById('new-class-school').value = appState.classes[0]?.school || '21-maktab';
+        document.getElementById('new-class-students').value = '';
+
+        panel.classList.add('is-open');
+        if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'true');
+        if (badgeEl) badgeEl.textContent = '−';
+        if (labelEl) labelEl.textContent = 'Yopish';
+        if (topBtn) {
+          topBtn.textContent = 'Yopish';
+          topBtn.setAttribute('aria-expanded', 'true');
+        }
+        setTimeout(() => {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          document.getElementById('new-class-name')?.focus();
+        }, 60);
+      } else {
+        panel.classList.remove('is-open');
+        if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'false');
+        if (badgeEl) badgeEl.textContent = '+';
+        if (labelEl) labelEl.textContent = '+ Sinf qo‘shish';
+        if (topBtn) {
+          topBtn.textContent = '+ Sinf qo‘shish';
+          topBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+    }
+
+    function createNewClass(event) {
+      event.preventDefault();
+      const name = document.getElementById('new-class-name').value.trim();
+      const subject = document.getElementById('new-class-subject').value.trim();
+      const bsbNum = parseBsbNumber(document.getElementById('new-class-bsb-num').value, '');
+      const bsbTitle = `${bsbNum}-BSB`;
+      const quarter = document.getElementById('new-class-quarter').value.trim() || '1-chorak';
+      const schoolYear = document.getElementById('new-class-year').value.trim() || '2026–2027';
+      const school = document.getElementById('new-class-school').value.trim() || '21-maktab';
+      const rawLines = document.getElementById('new-class-students').value.split(/\r?\n/);
+
+      if (!name || !subject) return;
+
+      const taskMaxScores = [...DEFAULT_TASK_MAX];
+      const students = rawLines
+        .map(cleanStudentName)
+        .filter(Boolean)
+        .map((stName) => ({
+          id: uid(),
+          name: stName,
+          scores: Array(taskMaxScores.length).fill(null)
+        }));
+
+      const newCls = normalizeClass({
+        id: uid(),
+        name,
+        subject,
+        bsbNumber: bsbNum,
+        bsbTitle,
+        quarter,
+        schoolYear,
+        school,
+        taskMaxScores,
+        students
+      });
+
+      appState.classes.push(newCls);
+      appState.activeClassId = newCls.id;
+      saveState();
+      toggleNewClassSection(false);
+      renderAll();
+      showToast(`"${name} — ${subject} (${bsbTitle})" yaratildi`);
+    }
+
+    function addDemoClass() {
+      const sample = createSampleClassData(appState.classes.length + 1);
+      appState.classes.push(sample);
+      appState.activeClassId = sample.id;
+      saveState();
+      toggleNewClassSection(false);
+      renderAll();
+      showToast(`Namuna sinf "${sample.name}" qo‘shildi`);
+    }
+
+    function selectClass(classId, goToWorkspace = false) {
+      const found = appState.classes.find((c) => c.id === classId);
+      if (!found) return;
+      appState.activeClassId = found.id;
+      saveState();
+      if (goToWorkspace) {
+        switchView('workspace');
+      } else {
+        renderAll();
+      }
+    }
+
+    function deleteClass(classId) {
+      if (appState.classes.length <= 1) {
+        showToast('Kamida bitta sinf qolishi kerak', 'error');
+        return;
+      }
+      const cls = appState.classes.find((c) => c.id === classId);
+      if (!cls) return;
+
+      openConfirmModal(
+        'Sinfni o‘chirish',
+        `"${cls.name} — ${cls.subject}" sinfini barcha ballari bilan birga o‘chirishni tasdiqlaysizmi?`,
+        () => {
+          appState.classes = appState.classes.filter((c) => c.id !== classId);
+          if (appState.activeClassId === classId) {
+            appState.activeClassId = appState.classes[0].id;
+          }
+          saveState();
+          renderAll();
+          showToast('Sinf o‘chirildi', 'info');
+        }
+      );
+    }
+
+    function renderClassesGrid() {
+      const grid = document.getElementById('classes-grid');
+      if (!grid) return;
+
+      if (appState.classes.length === 0) {
+        grid.innerHTML = `
+          <div class="surface-card" style="grid-column:1/-1;padding:28px;text-align:center;">
+            <p style="margin:0 0 12px;font-size:15px;font-weight:700;">Hali sinflar yaratilmagan</p>
+            <button type="button" onclick="toggleNewClassSection(true)" class="btn btn-primary">+ Sinf qo‘shish</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = appState.classes
+        .map((cls) => {
+          const isSelected = cls.id === appState.activeClassId;
+          const totalMax = getTotalMaxScore(cls);
+          const gradedCount = cls.students.filter((st) => evaluateStudent(st, cls).hasAnyScore).length;
+
+          return `
+            <div onclick="selectClass('${escapeHtml(cls.id)}', false)" class="class-card ${isSelected ? 'selected' : ''}">
+              <div>
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+                  <div>
+                    <span style="display:inline-block;padding:3px 9px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:11px;font-weight:800;">
+                      ${escapeHtml(cls.bsbTitle)} ${cls.quarter ? '• ' + escapeHtml(cls.quarter) : ''}
+                    </span>
+                    <h3 style="margin:8px 0 2px;font-size:18px;font-weight:800;">${escapeHtml(cls.name)}</h3>
+                    <div style="font-size:13px;font-weight:600;color:var(--text-muted);">${escapeHtml(cls.subject)}</div>
+                  </div>
+                  ${isSelected ? '<span style="font-size:11px;font-weight:800;color:var(--success);background:var(--success-soft);padding:3px 9px;border-radius:999px;border:1px solid #99f6e4;">Faol</span>' : ''}
+                </div>
+
+                <div class="tabular-nums" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border-color);display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--text-muted);">
+                  <span>O‘quvchilar: <b>${cls.students.length}</b></span>
+                  <span>Topshiriqlar: <b>${cls.taskMaxScores.length} ta</b></span>
+                  <span>Maks. ball: <b>${totalMax}</b></span>
+                  <span>Baholangan: <b>${gradedCount}/${cls.students.length}</b></span>
+                </div>
+              </div>
+
+              <div onclick="event.stopPropagation()" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;">
+                <button type="button" onclick="selectClass('${escapeHtml(cls.id)}', true)" class="btn btn-sm btn-primary">
+                  Ball kiritish →
+                </button>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" onclick="selectClass('${escapeHtml(cls.id)}', false); switchView('report');" class="btn btn-sm btn-secondary">
+                    Jadval
+                  </button>
+                  <button type="button" onclick="deleteClass('${escapeHtml(cls.id)}')" class="btn btn-sm btn-danger-outline" title="Sinfni o‘chirish">
+                    O‘chirish
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderClassManagementPanel() {
+      const panel = document.getElementById('class-management-panel');
+      const cls = getActiveClass();
+      if (!panel) return;
+
+      if (!cls) {
+        panel.innerHTML = '';
+        return;
+      }
+
+      const taskCount = cls.taskMaxScores.length;
+      const totalMax = getTotalMaxScore(cls);
+
+      const selectOptions = Array.from({ length: MAX_TASKS }, (_, idx) => idx + 1)
+        .map((n) => `<option value="${n}" ${n === taskCount ? 'selected' : ''}>${n} ta topshiriq</option>`)
+        .join('');
+
+      const bsbOptions = Array.from({ length: 10 }, (_, idx) => idx + 1)
+        .map((n) => `<option value="${n}" ${n === cls.bsbNumber ? 'selected' : ''}>${n}-BSB</option>`)
+        .join('');
+
+      const quarterOptions = ['1-chorak', '2-chorak', '3-chorak', '4-chorak']
+        .map((q) => `<option value="${q}" ${q === cls.quarter ? 'selected' : ''}>${q}</option>`)
+        .join('');
+
+      const taskInputsHtml = cls.taskMaxScores
+        .map((maxVal, idx) => `
+          <div class="task-max-box">
+            <label for="task-max-input-${idx}">T${idx + 1} maks.</label>
+            <input
+              id="task-max-input-${idx}"
+              type="number"
+              step="any"
+              min="${MIN_TASK_MAX_SCORE}"
+              max="${MAX_TASK_MAX_SCORE}"
+              value="${escapeHtml(maxVal)}"
+              class="task-max-input tabular-nums"
+              oninput="handleManualTaskMaxChange(${idx}, this)"
+            />
+          </div>
+        `)
+        .join('');
+
+      const studentsRowsHtml = cls.students.length > 0
+        ? cls.students
+            .map((st, i) => `
+              <tr>
+                <td class="tabular-nums" style="text-align:center;font-weight:700;width:46px;">${i + 1}</td>
+                <td>
+                  <input
+                    type="text"
+                    value="${escapeHtml(st.name)}"
+                    class="form-input"
+                    style="min-height:36px;padding:6px 10px;"
+                    onchange="renameStudent('${escapeHtml(st.id)}', this.value)"
+                  />
+                </td>
+                <td style="text-align:center;width:124px;white-space:nowrap;">
+                  <button type="button" onclick="moveStudent(${i}, -1)" ${i === 0 ? 'disabled' : ''} class="btn btn-sm btn-secondary" title="Yuqoriga">↑</button>
+                  <button type="button" onclick="moveStudent(${i}, 1)" ${i === cls.students.length - 1 ? 'disabled' : ''} class="btn btn-sm btn-secondary" title="Pastga">↓</button>
+                  <button type="button" onclick="removeStudent('${escapeHtml(st.id)}')" class="btn btn-sm btn-danger-outline" title="O‘chirish">✕</button>
+                </td>
+              </tr>
+            `)
+            .join('')
+        : `<tr><td colspan="3" style="text-align:center;padding:18px;color:var(--text-muted);">Bu sinfda hali o‘quvchilar qo‘shilmagan</td></tr>`;
+
+      panel.innerHTML = `
+        <!-- CHAP: SINF SOZLAMALARI VA 1-15 TOPSHIRIQ -->
+        <div class="surface-card" style="padding:18px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border-color);padding-bottom:10px;">
+            <div>
+              <span style="font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;">Sinf va topshiriqlar</span>
+              <h3 style="margin:2px 0 0;font-size:16px;font-weight:800;">${escapeHtml(cls.name)} — ${escapeHtml(cls.subject)}</h3>
+            </div>
+            <span class="tabular-nums" style="font-size:12px;font-weight:800;background:var(--primary-soft);color:var(--primary);padding:6px 11px;border-radius:999px;">
+              Jami maks: <span id="live-total-max-badge">${totalMax}</span> ball
+            </span>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="edit-class-name" class="form-label">Sinf nomi</label>
+              <input id="edit-class-name" type="text" value="${escapeHtml(cls.name)}" class="form-input" onchange="updateClassMeta()" />
+            </div>
+            <div>
+              <label for="edit-class-subject" class="form-label">Fan nomi</label>
+              <input id="edit-class-subject" type="text" value="${escapeHtml(cls.subject)}" class="form-input" onchange="updateClassMeta()" />
+            </div>
+          </div>
+
+          <div class="form-grid-2" style="grid-template-columns:repeat(3, 1fr);">
+            <div>
+              <label for="edit-class-bsb-num" class="form-label">Nechanchi BSB</label>
+              <select id="edit-class-bsb-num" class="form-select" onchange="updateClassMeta()">
+                ${bsbOptions}
+              </select>
+            </div>
+            <div>
+              <label for="edit-class-quarter" class="form-label">Chorak</label>
+              <select id="edit-class-quarter" class="form-select" onchange="updateClassMeta()">
+                ${quarterOptions}
+              </select>
+            </div>
+            <div>
+              <label for="edit-class-year" class="form-label">O‘quv yili</label>
+              <input id="edit-class-year" type="text" value="${escapeHtml(cls.schoolYear)}" class="form-input" onchange="updateClassMeta()" />
+            </div>
+          </div>
+
+          <div>
+            <label for="edit-class-school" class="form-label">Maktab</label>
+            <input id="edit-class-school" type="text" value="${escapeHtml(cls.school)}" class="form-input" onchange="updateClassMeta()" />
+          </div>
+
+          <div style="border-top:1px solid var(--border-color);padding-top:12px;">
+            <div class="form-grid-2">
+              <div>
+                <label for="task-count-select" class="form-label">Topshiriqlar soni (1–15)</label>
+                <select id="task-count-select" class="form-select" onchange="setTaskCount(this.value)">
+                  ${selectOptions}
+                </select>
+              </div>
+              <div>
+                <label for="task-count-number" class="form-label">Raqam bilan (1–15)</label>
+                <input
+                  id="task-count-number"
+                  type="number"
+                  min="${MIN_TASKS}"
+                  max="${MAX_TASKS}"
+                  value="${taskCount}"
+                  class="form-input tabular-nums"
+                  onchange="setTaskCount(this.value)"
+                />
+              </div>
+            </div>
+
+            <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="form-label" style="margin:0;">Har bir topshiriq maksimal balini qo‘lda kiriting (1–100):</span>
+              <span id="live-total-max-inline" class="tabular-nums" style="font-size:12px;font-weight:700;color:var(--text-muted);">Jami: ${totalMax} ball</span>
+            </div>
+
+            <div class="task-max-grid tabular-nums">
+              ${taskInputsHtml}
+            </div>
+          </div>
+        </div>
+
+        <!-- O'NG: O'QUVCHILAR RO'YXATI -->
+        <div class="surface-card" style="padding:18px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border-color);padding-bottom:10px;">
+            <div>
+              <span style="font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;">O‘quvchilar</span>
+              <h3 class="tabular-nums" style="margin:2px 0 0;font-size:16px;font-weight:800;">Ro‘yxat (${cls.students.length} nafar)</h3>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" onclick="clearStudentsConfirm()" class="btn btn-sm btn-danger-outline">
+                Tozalash
+              </button>
+              <button type="button" onclick="switchView('workspace')" class="btn btn-sm btn-primary">
+                Ball kiritish →
+              </button>
+            </div>
+          </div>
+
+          <form onsubmit="addSingleStudent(event)" style="display:flex;gap:8px;">
+            <input id="single-student-input" type="text" class="form-input" placeholder="Yangi o‘quvchi F.I.Sh. (masalan: Valiyev Jasur)" required />
+            <button type="submit" class="btn btn-primary">+ Qo‘shish</button>
+          </form>
+
+          <div>
+            <label for="bulk-students-textarea" class="form-label">Ro‘yxatni ko‘chirib qo‘yish (har qatorda bitta o‘quvchi)</label>
+            <textarea id="bulk-students-textarea" rows="3" class="form-textarea" placeholder="1. Aliyeva Nilufar&#10;2. Boboyev Timur&#10;3. G‘aniyeva Zebo"></textarea>
+            <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+              <button type="button" onclick="addBulkStudents()" class="btn btn-sm btn-soft-indigo">
+                Ro‘yxatdan qo‘shish
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="max-height:340px;overflow-y:auto;">
+            <table class="grade-table">
+              <thead>
+                <tr>
+                  <th style="width:46px;">№</th>
+                  <th style="text-align:left;">O‘quvchining F.I.Sh.</th>
+                  <th style="width:124px;">Amal</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${studentsRowsHtml}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateClassMeta() {
+      const cls = getActiveClass();
+      if (!cls) return;
+      cls.name = (document.getElementById('edit-class-name')?.value || cls.name).trim() || cls.name;
+      cls.subject = (document.getElementById('edit-class-subject')?.value || cls.subject).trim() || cls.subject;
+      const bsbNum = parseBsbNumber(document.getElementById('edit-class-bsb-num')?.value, cls.bsbTitle);
+      cls.bsbNumber = bsbNum;
+      cls.bsbTitle = `${bsbNum}-BSB`;
+      cls.quarter = (document.getElementById('edit-class-quarter')?.value || '1-chorak').trim();
+      cls.schoolYear = (document.getElementById('edit-class-year')?.value || '2026–2027').trim();
+      cls.school = (document.getElementById('edit-class-school')?.value || '21-maktab').trim();
+      saveState();
+      updateHeaderActivePill();
+      renderClassPills();
+      renderClassesGrid();
+    }
+
+    function setTaskCount(rawCount) {
+      const cls = getActiveClass();
+      if (!cls) return;
+      let count = parseInt(rawCount, 10);
+      if (!Number.isFinite(count)) return;
+      count = Math.max(MIN_TASKS, Math.min(MAX_TASKS, count));
+
+      const currentArr = [...cls.taskMaxScores];
+      if (count > currentArr.length) {
+        const lastVal = currentArr[currentArr.length - 1] || 2;
+        while (currentArr.length < count) {
+          currentArr.push(lastVal);
+        }
+      } else if (count < currentArr.length) {
+        currentArr.length = count;
+      }
+
+      cls.taskMaxScores = currentArr;
+      cls.students.forEach((st) => {
+        const nextScores = [];
+        for (let i = 0; i < count; i++) {
+          nextScores.push(Array.isArray(st.scores) && st.scores[i] !== undefined ? st.scores[i] : null);
+        }
+        st.scores = nextScores;
+      });
+
+      saveState();
+      renderClassManagementPanel();
+      renderClassesGrid();
+    }
+
+    function handleManualTaskMaxChange(taskIndex, inputEl) {
+      const cls = getActiveClass();
+      if (!cls || taskIndex < 0 || taskIndex >= cls.taskMaxScores.length) return;
+
+      const rawStr = String(inputEl?.value ?? '').replace(',', '.').trim();
+      if (rawStr === '') {
+        cls.taskMaxScores[taskIndex] = MIN_TASK_MAX_SCORE;
+      } else {
+        const parsed = parseFloat(rawStr);
+        if (!Number.isFinite(parsed)) {
+          inputEl.value = String(cls.taskMaxScores[taskIndex]);
+          return;
+        }
+        if (parsed < MIN_TASK_MAX_SCORE || parsed > MAX_TASK_MAX_SCORE) {
+          const clamped = clampTaskMaxScore(parsed, 2);
+          cls.taskMaxScores[taskIndex] = clamped;
+          inputEl.value = String(clamped);
+          showToast(`Maksimal ball ${MIN_TASK_MAX_SCORE} dan ${MAX_TASK_MAX_SCORE} gacha bo‘lishi kerak`, 'info');
+        } else {
+          cls.taskMaxScores[taskIndex] = roundNum(parsed, 2);
+        }
+      }
+
+      saveState();
+
+      const totalMax = getTotalMaxScore(cls);
+      const badge = document.getElementById('live-total-max-badge');
+      const inline = document.getElementById('live-total-max-inline');
+      if (badge) badge.textContent = String(totalMax);
+      if (inline) inline.textContent = `Jami: ${totalMax} ball`;
+      renderClassesGrid();
+    }
+
+    function addSingleStudent(event) {
+      event.preventDefault();
+      const cls = getActiveClass();
+      if (!cls) return;
+      const input = document.getElementById('single-student-input');
+      const cleaned = cleanStudentName(input?.value || '');
+      if (!cleaned) return;
+
+      cls.students.push({
+        id: uid(),
+        name: cleaned,
+        scores: Array(cls.taskMaxScores.length).fill(null)
+      });
+      input.value = '';
+      saveState();
+      renderClassManagementPanel();
+      renderClassesGrid();
+      showToast(`"${cleaned}" qo‘shildi`);
+    }
+
+    function addBulkStudents() {
+      const cls = getActiveClass();
+      if (!cls) return;
+      const textarea = document.getElementById('bulk-students-textarea');
+      const lines = (textarea?.value || '').split(/\r?\n/);
+      let addedCount = 0;
+
+      lines.forEach((line) => {
+        const cleaned = cleanStudentName(line);
+        if (cleaned) {
+          cls.students.push({
+            id: uid(),
+            name: cleaned,
+            scores: Array(cls.taskMaxScores.length).fill(null)
+          });
+          addedCount++;
+        }
+      });
+
+      if (addedCount === 0) {
+        showToast('Qo‘shish uchun kamida bitta ism kiriting', 'error');
+        return;
+      }
+
+      textarea.value = '';
+      saveState();
+      renderClassManagementPanel();
+      renderClassesGrid();
+      showToast(`${addedCount} nafar o‘quvchi qo‘shildi`);
+    }
+
+    function renameStudent(studentId, newName) {
+      const cls = getActiveClass();
+      if (!cls) return;
+      const st = cls.students.find((s) => s.id === studentId);
+      if (!st) return;
+      const cleaned = cleanStudentName(newName);
+      if (!cleaned) return;
+      st.name = cleaned;
+      saveState();
+    }
+
+    function moveStudent(index, direction) {
+      const cls = getActiveClass();
+      if (!cls) return;
+      const targetIndex = index + direction;
+      if (index < 0 || targetIndex < 0 || index >= cls.students.length || targetIndex >= cls.students.length) return;
+
+      const temp = cls.students[index];
+      cls.students[index] = cls.students[targetIndex];
+      cls.students[targetIndex] = temp;
+      saveState();
+      renderClassManagementPanel();
+    }
+
+    function removeStudent(studentId) {
+      const cls = getActiveClass();
+      if (!cls) return;
+      cls.students = cls.students.filter((s) => s.id !== studentId);
+      saveState();
+      renderClassManagementPanel();
+      renderClassesGrid();
+      showToast('O‘quvchi ro‘yxatdan o‘chirildi', 'info');
+    }
+
+    function clearStudentsConfirm() {
+      const cls = getActiveClass();
+      if (!cls || cls.students.length === 0) return;
+      openConfirmModal(
+        'Ro‘yxatni tozalash',
+        `"${cls.name}" sinfidagi barcha o‘quvchilar ro‘yxati o‘chirilsinmi?`,
+        () => {
+          cls.students = [];
+          saveState();
+          renderClassManagementPanel();
+          renderClassesGrid();
+          showToast('O‘quvchilar ro‘yxati tozalandi', 'info');
+        }
+      );
+    }
+
+    /* ========================================================================
+       2-BO'LIM: BALL KIRITISH, TEKSHIRUV, KLAVIATURA NAVIGATSIYASI, STATISTIKA
+       ======================================================================== */
+    function renderWorkspace() {
+      const cls = getActiveClass();
+      const titleEl = document.getElementById('workspace-title');
+      const badgeEl = document.getElementById('workspace-class-badge');
+      const subEl = document.getElementById('workspace-subtitle');
+      const statsEl = document.getElementById('workspace-stats');
+      const tableWrap = document.getElementById('workspace-table-wrap');
+      const maxSummary = document.getElementById('workspace-max-summary');
+
+      if (!cls) {
+        if (titleEl) titleEl.textContent = 'Sinf tanlanmagan';
+        if (statsEl) statsEl.innerHTML = '';
+        if (tableWrap) tableWrap.innerHTML = '';
+        return;
+      }
+
+      const taskCount = cls.taskMaxScores.length;
+      const totalMax = getTotalMaxScore(cls);
+
+      if (badgeEl) {
+        badgeEl.textContent = `${cls.bsbTitle} • ${cls.quarter} • ${cls.schoolYear} • ${cls.school}`;
+      }
+      if (titleEl) titleEl.textContent = `${cls.name} — ${cls.subject}`;
+      if (subEl) {
+        subEl.textContent = `O‘quvchilar: ${cls.students.length} nafar • Topshiriqlar: ${taskCount} ta • Umumiy maksimal ball: ${totalMax}`;
+      }
+      if (maxSummary) {
+        maxSummary.textContent = `${taskCount} topshiriq • Maks: ${totalMax} ball`;
+      }
+
+      updateWorkspaceStatsOnly(cls);
+
+      if (cls.students.length === 0) {
+        tableWrap.innerHTML = `
+          <div style="padding:28px;text-align:center;">
+            <p style="margin:0 0 12px;color:var(--text-muted);">Bu sinfda hali o‘quvchilar yo‘q.</p>
+            <button type="button" onclick="switchView('classes')" class="btn btn-primary">O‘quvchi qo‘shish</button>
+          </div>
+        `;
+        return;
+      }
+
+      const taskHeadersHtml = cls.taskMaxScores
+        .map((mVal, tIdx) => `
+          <th>
+            T${tIdx + 1}
+            <span class="max-ball-sub">maks: ${escapeHtml(mVal)}</span>
+          </th>
+        `)
+        .join('');
+
+      const rowsHtml = cls.students
+        .map((student, rIdx) => {
+          const ev = evaluateStudent(student, cls);
+          const cellsHtml = cls.taskMaxScores
+            .map((mVal, tIdx) => {
+              const sc = student.scores?.[tIdx];
+              const displayVal = sc === null || sc === undefined ? '' : String(sc);
+              const isInvalid = sc !== null && sc !== undefined && sc !== '' && (Number(sc) < 0 || Number(sc) > Number(mVal));
+              return `
+                <td style="text-align:center;">
+                  <input
+                    type="number"
+                    step="any"
+                    min="0"
+                    max="${escapeHtml(mVal)}"
+                    value="${escapeHtml(displayVal)}"
+                    data-row="${rIdx}"
+                    data-col="${tIdx}"
+                    class="score-input tabular-nums ${isInvalid ? 'invalid-score' : ''}"
+                    aria-label="${escapeHtml(student.name)} — T${tIdx + 1}"
+                    oninput="handleScoreInput('${escapeHtml(student.id)}', ${tIdx}, this)"
+                    onkeydown="handleScoreKeyNavigation(event, ${rIdx}, ${tIdx})"
+                  />
+                </td>
+              `;
+            })
+            .join('');
+
+          return `
+            <tr data-student-row="${escapeHtml(student.id)}">
+              <td class="sticky-col-1" style="font-weight:700;">${rIdx + 1}</td>
+              <td class="sticky-col-2" style="font-weight:700;">${escapeHtml(student.name)}</td>
+              ${cellsHtml}
+              <td class="cell-total" style="text-align:center;font-weight:800;">
+                ${ev.hasAnyScore ? formatDecimalUz(ev.totalScore, 1) : '—'}
+              </td>
+              <td class="cell-percent" style="text-align:center;font-weight:700;">
+                ${ev.percent !== null ? formatDecimalUz(ev.percent, 1) + '%' : '—'}
+              </td>
+              <td class="cell-grade" style="text-align:center;">
+                <span class="grade-badge ${ev.gradeCss}">${ev.gradeLabel}</span>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      tableWrap.innerHTML = `
+        <table class="grade-table">
+          <thead>
+            <tr>
+              <th class="sticky-col-1">№</th>
+              <th class="sticky-col-2" style="text-align:left;">F.I.Sh.</th>
+              ${taskHeadersHtml}
+              <th style="width:82px;">Jami ball</th>
+              <th style="width:78px;">Foiz %</th>
+              <th style="width:68px;">Baho</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function handleScoreInput(studentId, taskIdx, inputEl) {
+      const cls = getActiveClass();
+      if (!cls) return;
+      const st = cls.students.find((s) => s.id === studentId);
+      if (!st) return;
+
+      const rawStr = String(inputEl.value).replace(',', '.').trim();
+      const maxAllowed = Number(cls.taskMaxScores[taskIdx] ?? 0);
+
+      if (rawStr === '') {
+        st.scores[taskIdx] = null;
+        inputEl.classList.remove('invalid-score');
+      } else {
+        const num = parseFloat(rawStr);
+        if (!Number.isFinite(num)) {
+          inputEl.classList.add('invalid-score');
+        } else {
+          st.scores[taskIdx] = roundNum(num, 2);
+          if (num < 0 || num > maxAllowed) {
+            inputEl.classList.add('invalid-score');
+            showToast(`T${taskIdx + 1} uchun ball 0 dan ${maxAllowed} gacha bo‘lishi kerak`, 'error');
+          } else {
+            inputEl.classList.remove('invalid-score');
+          }
+        }
+      }
+
+      saveState();
+      updateRowSummaryDom(st, cls);
+      updateWorkspaceStatsOnly(cls);
+    }
+
+    function updateRowSummaryDom(student, cls) {
+      const row = document.querySelector(`tr[data-student-row="${student.id}"]`);
+      if (!row) return;
+      const ev = evaluateStudent(student, cls);
+      const totalCell = row.querySelector('.cell-total');
+      const percentCell = row.querySelector('.cell-percent');
+      const gradeCell = row.querySelector('.cell-grade');
+
+      if (totalCell) totalCell.textContent = ev.hasAnyScore ? formatDecimalUz(ev.totalScore, 1) : '—';
+      if (percentCell) percentCell.textContent = ev.percent !== null ? formatDecimalUz(ev.percent, 1) + '%' : '—';
+      if (gradeCell) gradeCell.innerHTML = `<span class="grade-badge ${ev.gradeCss}">${ev.gradeLabel}</span>`;
+    }
+
+    function updateWorkspaceStatsOnly(cls) {
+      const statsEl = document.getElementById('workspace-stats');
+      if (!statsEl) return;
+      let gradedStudents = 0;
+      let sumPercent = 0;
+      let count5 = 0, count4 = 0, count3 = 0, count2 = 0;
+
+      cls.students.forEach((st) => {
+        const ev = evaluateStudent(st, cls);
+        if (ev.hasAnyScore) {
+          gradedStudents++;
+          if (ev.percent !== null) sumPercent += ev.percent;
+          if (ev.grade === 5) count5++;
+          else if (ev.grade === 4) count4++;
+          else if (ev.grade === 3) count3++;
+          else if (ev.grade === 2) count2++;
+        }
+      });
+
+      const totalMax = getTotalMaxScore(cls);
+      const avgPercent = gradedStudents > 0 ? roundNum(sumPercent / gradedStudents, 1) : null;
+
+      statsEl.innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Jami maksimal ball</div>
+          <div class="stat-value">${totalMax}</div>
+          <div class="stat-sub">Baholangan: ${gradedStudents} / ${cls.students.length} o‘quvchi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Sinf o‘rtacha foizi</div>
+          <div class="stat-value">${avgPercent !== null ? formatDecimalUz(avgPercent, 1) + '%' : '—'}</div>
+          <div class="stat-sub">Jami baholanganlar bo‘yicha</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">«5» va «4» baholar</div>
+          <div class="stat-value" style="color:var(--success);">${count5} ta «5» • ${count4} ta «4»</div>
+          <div class="stat-sub">≥85% («5») • 70–84.9% («4»)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">«3» va «2» baholar</div>
+          <div class="stat-value" style="color:var(--warning);">${count3} ta «3» • ${count2} ta «2»</div>
+          <div class="stat-sub">55–69.9% («3») • &lt;55% («2»)</div>
+        </div>
+      `;
+    }
+
+    function handleScoreKeyNavigation(event, rowIdx, colIdx) {
+      let nextRow = rowIdx;
+      const nextCol = colIdx;
+
+      if (event.key === 'Enter' || event.key === 'ArrowDown') {
+        event.preventDefault();
+        nextRow = rowIdx + 1;
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        nextRow = rowIdx - 1;
+      } else {
+        return;
+      }
+
+      const target = document.querySelector(`.score-input[data-row="${nextRow}"][data-col="${nextCol}"]`);
+      if (target) {
+        target.focus();
+        target.select();
+      }
+    }
+
+    function fillZerosForEmpty() {
+      const cls = getActiveClass();
+      if (!cls || cls.students.length === 0) return;
+      cls.students.forEach((st) => {
+        for (let i = 0; i < cls.taskMaxScores.length; i++) {
+          if (st.scores[i] === null || st.scores[i] === undefined || st.scores[i] === '') {
+            st.scores[i] = 0;
+          }
+        }
+      });
+      saveState();
+      renderWorkspace();
+      showToast('Bo‘sh kataklar 0 bilan to‘ldirildi');
+    }
+
+    function fillDemoScores() {
+      const cls = getActiveClass();
+      if (!cls || cls.students.length === 0) return;
+
+      cls.students.forEach((st, idx) => {
+        st.scores = cls.taskMaxScores.map((mVal, tIdx) => {
+          const factor = ((idx + tIdx) % 5 === 0) ? 0.65 : ((idx + tIdx) % 3 === 0) ? 0.8 : 0.95;
+          return roundNum(Number(mVal) * factor, 1);
+        });
+      });
+
+      saveState();
+      renderWorkspace();
+      showToast('Namuna ballar kiritildi');
+    }
+
+    function clearAllScoresConfirm() {
+      const cls = getActiveClass();
+      if (!cls) return;
+      openConfirmModal(
+        'Ballarni tozalash',
+        `"${cls.name} — ${cls.subject}" sinfidagi barcha o‘quvchilarning ballari o‘chirilsinmi?`,
+        () => {
+          cls.students.forEach((st) => {
+            st.scores = Array(cls.taskMaxScores.length).fill(null);
+          });
+          saveState();
+          renderWorkspace();
+          showToast('Barcha ballar tozalandi', 'info');
+        }
+      );
+    }
+
+    /* ========================================================================
+       3-BO'LIM: TAYYOR RASMIY JADVAL ("Baho" USTUNISIZ), IMZO VA EKSPORT
+       ======================================================================== */
+    function updateSignaturesLive() {
+      appState.signatures = {
+        teacher: document.getElementById('sig-teacher-name')?.value || '',
+        methodist: document.getElementById('sig-method-name')?.value || '',
+        deputy: document.getElementById('sig-deputy-name')?.value || ''
+      };
+      saveState();
+      if (appState.activeView === 'report') {
+        renderReportView();
+      }
+    }
+
+    function computeReportRowsAndAverages(model) {
+      const taskMaxScores = model.taskMaxScores || [];
+      const students = model.students || [];
+
+      const evaluatedRows = students.map((st, idx) => {
+        const ev = evaluateStudent(st, { taskMaxScores });
+        return {
+          no: idx + 1,
+          name: st.name,
+          scores: st.scores || [],
+          totalScore: ev.totalScore,
+          percent: ev.percent,
+          hasAnyScore: ev.hasAnyScore
+        };
+      });
+
+      const taskAverages = taskMaxScores.map((_, tIdx) => {
+        let sum = 0;
+        let cnt = 0;
+        evaluatedRows.forEach((r) => {
+          const val = r.scores[tIdx];
+          if (val !== null && val !== undefined && val !== '' && Number.isFinite(Number(val))) {
+            sum += Number(val);
+            cnt++;
+          }
+        });
+        return cnt > 0 ? roundNum(sum / cnt, 1) : null;
+      });
+
+      const gradedRows = evaluatedRows.filter((r) => r.hasAnyScore);
+      const avgTotalScore = gradedRows.length > 0
+        ? roundNum(gradedRows.reduce((a, b) => a + b.totalScore, 0) / gradedRows.length, 1)
+        : null;
+      const avgPercent = gradedRows.length > 0
+        ? roundNum(gradedRows.reduce((a, b) => a + (b.percent ?? 0), 0) / gradedRows.length, 1)
+        : null;
+
+      return { evaluatedRows, taskAverages, avgTotalScore, avgPercent };
+    }
+
+    // Tayyor jadvalda "Baho" ustuni yo'q: №, FIO, T1..Tn (maks. X), Jami ball, Foiz %, O'rtacha qatori
+    function buildOfficialSheetHtml(dataModel) {
+      const { name, subject, bsbTitle, quarter, schoolYear, school, taskMaxScores, signatures } = dataModel;
+      const taskCount = taskMaxScores.length;
+      const totalMax = taskMaxScores.reduce((a, b) => a + (Number(b) > 0 ? Number(b) : 0), 0);
+      const { evaluatedRows, taskAverages, avgTotalScore, avgPercent } = computeReportRowsAndAverages(dataModel);
+
+      const headerTasksHtml = taskMaxScores
+        .map((mVal, idx) => `
+          <th>
+            T${idx + 1}
+            <span class="max-ball-sub">(maks. ${escapeHtml(mVal)})</span>
+          </th>
+        `)
+        .join('');
+
+      const bodyRowsHtml = evaluatedRows.length > 0
+        ? evaluatedRows
+            .map((r) => {
+              const tCells = taskMaxScores
+                .map((_, tIdx) => {
+                  const s = r.scores[tIdx];
+                  const txt = s === null || s === undefined || s === '' ? '—' : formatDecimalUz(s, 1);
+                  return `<td style="text-align:center;">${txt}</td>`;
+                })
+                .join('');
+
+              return `
+                <tr>
+                  <td class="sticky-col-1" style="text-align:center;font-weight:700;">${r.no}</td>
+                  <td class="sticky-col-2" style="font-weight:600;">${escapeHtml(r.name)}</td>
+                  ${tCells}
+                  <td style="text-align:center;font-weight:800;">${r.hasAnyScore ? formatDecimalUz(r.totalScore, 1) : '—'}</td>
+                  <td style="text-align:center;font-weight:700;">${r.percent !== null ? formatDecimalUz(r.percent, 1) + '%' : '—'}</td>
+                </tr>
+              `;
+            })
+            .join('')
+        : `<tr><td colspan="${taskCount + 4}" style="text-align:center;padding:14px;">O‘quvchilar ro‘yxati bo‘sh</td></tr>`;
+
+      const avgTaskCellsHtml = taskAverages
+        .map((avg) => `<td style="text-align:center;">${avg !== null ? formatDecimalUz(avg, 1) : '—'}</td>`)
+        .join('');
+
+      const avgRowHtml = `
+        <tr class="avg-row">
+          <td colspan="2" style="text-align:right;">O‘rtacha</td>
+          ${avgTaskCellsHtml}
+          <td style="text-align:center;">${avgTotalScore !== null ? formatDecimalUz(avgTotalScore, 1) : '—'}</td>
+          <td style="text-align:center;">${avgPercent !== null ? formatDecimalUz(avgPercent, 1) + '%' : '—'}</td>
+        </tr>
+      `;
+
+      const tchSuffix = signatures?.teacher ? ` — ${escapeHtml(signatures.teacher)}` : '';
+      const metSuffix = signatures?.methodist ? ` — ${escapeHtml(signatures.methodist)}` : '';
+      const depSuffix = signatures?.deputy ? ` — ${escapeHtml(signatures.deputy)}` : '';
+
+      const metaParts = [
+        school ? `Maktab: <b>${escapeHtml(school)}</b>` : '',
+        `Sinf: <b>${escapeHtml(name)}</b>`,
+        `Fan: <b>${escapeHtml(subject)}</b>`,
+        `BSB: <b>${escapeHtml(bsbTitle)}</b>`,
+        quarter ? `Chorak: <b>${escapeHtml(quarter)}</b>` : '',
+        schoolYear ? `O‘quv yili: <b>${escapeHtml(schoolYear)}</b>` : '',
+        `Maksimal ball: <b>${totalMax}</b>`
+      ].filter(Boolean).join(' &nbsp;|&nbsp; ');
+
+      return `
+        <div class="official-title-box">
+          <h3>${escapeHtml(bsbTitle)} NATIJALARI TAHLILI JADVALI</h3>
+          <div class="official-meta">${metaParts}</div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="official-table">
+            <thead>
+              <tr>
+                <th class="sticky-col-1">№</th>
+                <th class="sticky-col-2" style="text-align:left;">FIO</th>
+                ${headerTasksHtml}
+                <th style="width:82px;">Jami ball</th>
+                <th style="width:78px;">Foiz %</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${bodyRowsHtml}
+              ${avgRowHtml}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="signature-block">
+          <div class="signature-row">
+            <div class="signature-role">O‘qituvchi:${tchSuffix}</div>
+            <div class="signature-line">____________________ _______ (Imzo)</div>
+          </div>
+          <div class="signature-row">
+            <div class="signature-role">Metod birlashma rahbari:${metSuffix}</div>
+            <div class="signature-line">____________________ _______ (Imzo)</div>
+          </div>
+          <div class="signature-row">
+            <div class="signature-role">O‘IBDO‘ / Direktor o‘rinbosari:${depSuffix}</div>
+            <div class="signature-line">____________________ _______ (Imzo)</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getActiveReportModel() {
+      const cls = getActiveClass();
+      if (!cls) return null;
+      return {
+        name: cls.name,
+        subject: cls.subject,
+        bsbNumber: cls.bsbNumber,
+        bsbTitle: cls.bsbTitle,
+        quarter: cls.quarter,
+        schoolYear: cls.schoolYear,
+        school: cls.school,
+        taskMaxScores: cls.taskMaxScores,
+        students: cls.students,
+        signatures: appState.signatures
+      };
+    }
+
+    function renderReportView() {
+      const container = document.getElementById('report-sheet-container');
+      const model = getActiveReportModel();
+      if (!container) return;
+      if (!model) {
+        container.innerHTML = '<p style="text-align:center;color:var(--text-muted);">Sinf tanlanmagan</p>';
+        return;
+      }
+      container.innerHTML = buildOfficialSheetHtml(model);
+    }
+
+    /* ------------------------------------------------------------------------
+       EXCEL (.XLS) SPREADSHEETML XML GENERATORI (1 SAHIFA, ALBOM, BAHOSIZ)
+       ------------------------------------------------------------------------ */
+    function xmlEscape(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function sanitizeExcelSheetName(raw) {
+      const cleaned = String(raw || 'BSB Jadval')
+        .replace(/[\\/?*[\]:]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return cleaned.slice(0, 31) || 'BSB Jadval';
+    }
+
+    function buildExcelXmlDocument(model) {
+      const { name, subject, bsbTitle, quarter, schoolYear, school, taskMaxScores, signatures } = model;
+      const totalMax = taskMaxScores.reduce((a, b) => a + (Number(b) > 0 ? Number(b) : 0), 0);
+      const totalCols = taskMaxScores.length + 4;
+      const sheetName = xmlEscape(sanitizeExcelSheetName(`${bsbTitle} ${name}`));
+      const { evaluatedRows, taskAverages, avgTotalScore, avgPercent } = computeReportRowsAndAverages(model);
+
+      const titleText = `${bsbTitle} — ${name} (${subject}${quarter ? ', ' + quarter : ''}${schoolYear ? ', ' + schoolYear : ''}${school ? ', ' + school : ''}, Maks. ball: ${totalMax})`;
+
+      const taskHeaderCells = taskMaxScores
+        .map((m, i) => `<Cell ss:StyleID="HeaderCell"><Data ss:Type="String">${xmlEscape(`T${i + 1}\n(maks. ${m})`)}</Data></Cell>`)
+        .join('');
+
+      const studentRowsXml = evaluatedRows.length > 0
+        ? evaluatedRows
+            .map((r) => {
+              const scoreCells = taskMaxScores
+                .map((_, tIdx) => {
+                  const s = r.scores[tIdx];
+                  if (s === null || s === undefined || s === '') {
+                    return `<Cell ss:StyleID="DataCenter"><Data ss:Type="String">—</Data></Cell>`;
+                  }
+                  const numVal = Number(s);
+                  return `<Cell ss:StyleID="DataNum"><Data ss:Type="Number">${Number.isFinite(numVal) ? numVal : 0}</Data></Cell>`;
+                })
+                .join('');
+
+              const totalCell = r.hasAnyScore
+                ? `<Cell ss:StyleID="DataBoldNum"><Data ss:Type="Number">${r.totalScore}</Data></Cell>`
+                : `<Cell ss:StyleID="DataCenterBold"><Data ss:Type="String">—</Data></Cell>`;
+
+              const pctCell = r.percent !== null
+                ? `<Cell ss:StyleID="DataCenterBold"><Data ss:Type="String">${xmlEscape(formatDecimalUz(r.percent, 1) + '%')}</Data></Cell>`
+                : `<Cell ss:StyleID="DataCenterBold"><Data ss:Type="String">—</Data></Cell>`;
+
+              return `
+                <Row ss:AutoFitHeight="1">
+                  <Cell ss:StyleID="DataCenterBold"><Data ss:Type="Number">${r.no}</Data></Cell>
+                  <Cell ss:StyleID="DataLeft"><Data ss:Type="String">${xmlEscape(r.name)}</Data></Cell>
+                  ${scoreCells}
+                  ${totalCell}
+                  ${pctCell}
+                </Row>
+              `;
+            })
+            .join('')
+        : `<Row><Cell ss:MergeAcross="${totalCols - 1}" ss:StyleID="DataCenter"><Data ss:Type="String">O‘quvchilar ro‘yxati bo‘sh</Data></Cell></Row>`;
+
+      const avgTaskCellsXml = taskAverages
+        .map((avg) =>
+          avg !== null
+            ? `<Cell ss:StyleID="AvgNum"><Data ss:Type="Number">${avg}</Data></Cell>`
+            : `<Cell ss:StyleID="AvgCenter"><Data ss:Type="String">—</Data></Cell>`
+        )
+        .join('');
+
+      const avgTotalCellXml = avgTotalScore !== null
+        ? `<Cell ss:StyleID="AvgNum"><Data ss:Type="Number">${avgTotalScore}</Data></Cell>`
+        : `<Cell ss:StyleID="AvgCenter"><Data ss:Type="String">—</Data></Cell>`;
+
+      const avgPctCellXml = avgPercent !== null
+        ? `<Cell ss:StyleID="AvgCenter"><Data ss:Type="String">${xmlEscape(formatDecimalUz(avgPercent, 1) + '%')}</Data></Cell>`
+        : `<Cell ss:StyleID="AvgCenter"><Data ss:Type="String">—</Data></Cell>`;
+
+      const tchLine = `O‘qituvchi:${signatures?.teacher ? ' ' + signatures.teacher : ''}`;
+      const metLine = `Metod birlashma rahbari:${signatures?.methodist ? ' ' + signatures.methodist : ''}`;
+      const depLine = `O‘IBDO‘ / Direktor o‘rinbosari:${signatures?.deputy ? ' ' + signatures.deputy : ''}`;
+      const leftSpan = Math.max(1, Math.floor(totalCols / 2) - 1);
+      const rightSpan = Math.max(1, totalCols - leftSpan - 2);
+
+      return `<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+  <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+    <Author>Farhodov Azizbek</Author>
+    <Title>${xmlEscape(titleText)}</Title>
+  </DocumentProperties>
+  <ExcelWorkbook xmlns="urn:schemas-microsoft-com:office:excel">
+    <ProtectStructure>False</ProtectStructure>
+    <ProtectWindows>False</ProtectWindows>
+  </ExcelWorkbook>
+  <Styles>
+    <Style ss:ID="Default" ss:Name="Normal">
+      <Alignment ss:Vertical="Center" ss:WrapText="1"/>
+      <Font ss:FontName="Arial" ss:Size="10" ss:Color="#000000"/>
+    </Style>
+    <Style ss:ID="TitleStyle">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+      <Font ss:FontName="Arial" ss:Size="12" ss:Bold="1" ss:Color="#000000"/>
+    </Style>
+    <Style ss:ID="HeaderCell">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+      <Font ss:FontName="Arial" ss:Size="10" ss:Bold="1" ss:Color="#000000"/>
+      <Interior ss:Color="#F1F5F9" ss:Pattern="Solid"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="HeaderLeft">
+      <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+      <Font ss:FontName="Arial" ss:Size="10" ss:Bold="1" ss:Color="#000000"/>
+      <Interior ss:Color="#F1F5F9" ss:Pattern="Solid"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="DataLeft">
+      <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+      <Font ss:FontName="Arial" ss:Size="10" ss:Color="#000000"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="DataCenter">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+      <Font ss:FontName="Arial" ss:Size="10" ss:Color="#000000"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="DataCenterBold">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+      <Font ss:FontName="Arial" ss:Size="10" ss:Bold="1" ss:Color="#000000"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="DataNum">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Font ss:FontName="Arial" ss:Size="10" ss:Color="#000000"/>
+      <NumberFormat ss:Format="0.#"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="DataBoldNum">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Font ss:FontName="Arial" ss:Size="10" ss:Bold="1" ss:Color="#000000"/>
+      <NumberFormat ss:Format="0.#"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="AvgLabel">
+      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+      <Font ss:FontName="Arial" ss:Size="10" ss:Bold="1" ss:Color="#000000"/>
+      <Interior ss:Color="#E2E8F0" ss:Pattern="Solid"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="AvgCenter">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Font ss:FontName="Arial" ss:Size="10" ss:Bold="1" ss:Color="#000000"/>
+      <Interior ss:Color="#E2E8F0" ss:Pattern="Solid"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="AvgNum">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Font ss:FontName="Arial" ss:Size="10" ss:Bold="1" ss:Color="#000000"/>
+      <Interior ss:Color="#E2E8F0" ss:Pattern="Solid"/>
+      <NumberFormat ss:Format="0.#"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#000000"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="SigRole">
+      <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+      <Font ss:FontName="Arial" ss:Size="10" ss:Bold="1" ss:Color="#000000"/>
+    </Style>
+    <Style ss:ID="SigLine">
+      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+      <Font ss:FontName="Arial" ss:Size="10" ss:Color="#000000"/>
+    </Style>
+  </Styles>
+  <Worksheet ss:Name="${sheetName}">
+    <Table ss:FullColumns="1" ss:FullRows="1">
+      <Column ss:Width="34"/>
+      <Column ss:Width="175"/>
+      ${taskMaxScores.map(() => `<Column ss:Width="72"/>`).join('')}
+      <Column ss:Width="66"/>
+      <Column ss:Width="64"/>
+      <Row ss:Height="28">
+        <Cell ss:MergeAcross="${totalCols - 1}" ss:StyleID="TitleStyle"><Data ss:Type="String">${xmlEscape(titleText)}</Data></Cell>
+      </Row>
+      <Row ss:Height="32">
+        <Cell ss:StyleID="HeaderCell"><Data ss:Type="String">№</Data></Cell>
+        <Cell ss:StyleID="HeaderLeft"><Data ss:Type="String">FIO</Data></Cell>
+        ${taskHeaderCells}
+        <Cell ss:StyleID="HeaderCell"><Data ss:Type="String">Jami ball</Data></Cell>
+        <Cell ss:StyleID="HeaderCell"><Data ss:Type="String">Foiz %</Data></Cell>
+      </Row>
+      ${studentRowsXml}
+      <Row ss:Height="22">
+        <Cell ss:MergeAcross="1" ss:StyleID="AvgLabel"><Data ss:Type="String">O‘rtacha</Data></Cell>
+        ${avgTaskCellsXml}
+        ${avgTotalCellXml}
+        ${avgPctCellXml}
+      </Row>
+      <Row ss:Height="14"/>
+      <Row ss:Height="20">
+        <Cell ss:MergeAcross="${leftSpan}" ss:StyleID="SigRole"><Data ss:Type="String">${xmlEscape(tchLine)}</Data></Cell>
+        <Cell ss:MergeAcross="${rightSpan}" ss:StyleID="SigLine"><Data ss:Type="String">____________________ _______ (Imzo)</Data></Cell>
+      </Row>
+      <Row ss:Height="20">
+        <Cell ss:MergeAcross="${leftSpan}" ss:StyleID="SigRole"><Data ss:Type="String">${xmlEscape(metLine)}</Data></Cell>
+        <Cell ss:MergeAcross="${rightSpan}" ss:StyleID="SigLine"><Data ss:Type="String">____________________ _______ (Imzo)</Data></Cell>
+      </Row>
+      <Row ss:Height="20">
+        <Cell ss:MergeAcross="${leftSpan}" ss:StyleID="SigRole"><Data ss:Type="String">${xmlEscape(depLine)}</Data></Cell>
+        <Cell ss:MergeAcross="${rightSpan}" ss:StyleID="SigLine"><Data ss:Type="String">____________________ _______ (Imzo)</Data></Cell>
+      </Row>
+    </Table>
+    <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+      <PageSetup>
+        <Layout x:Orientation="Landscape"/>
+        <Header x:Margin="0.3"/>
+        <Footer x:Margin="0.3"/>
+        <PageMargins x:Bottom="0.4" x:Left="0.4" x:Right="0.4" x:Top="0.4"/>
+      </PageSetup>
+      <FitToPage/>
+      <Print>
+        <ValidPrinterInfo/>
+        <Scale>100</Scale>
+        <HorizontalResolution>600</HorizontalResolution>
+        <VerticalResolution>600</VerticalResolution>
+        <FitToPage/>
+        <FitWidth>1</FitWidth>
+        <FitHeight>1</FitHeight>
+      </Print>
+    </WorksheetOptions>
+  </Worksheet>
+</Workbook>`;
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+    }
+
+    function downloadReportXls(customModel = null) {
+      const model = customModel || getActiveReportModel();
+      if (!model) return;
+      const xlsXml = buildExcelXmlDocument(model);
+      const blob = new Blob([xlsXml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const fileName = `${buildClassBsbBaseName(model)}.xls`;
+      triggerDownload(blob, fileName);
+      showToast(`${fileName} yuklandi`);
+    }
+
+    /* ------------------------------------------------------------------------
+       TO'G'RIDAN-TO'G'RI A4 ALBOM PDF YUKLASH GENERATORI
+       ------------------------------------------------------------------------ */
+    function escapePdfLiteral(str) {
+      return toPdfSafeText(str)
+        .replace(/\\/g, '\\\\')
+        .replace(/\(/g, '\\(')
+        .replace(/\)/g, '\\)');
+    }
+
+    function buildBinaryPdfBytes(model) {
+      const pageW = 841.89;
+      const pageH = 595.28;
+      const marginX = 28;
+      const topY = pageH - 28;
+      const usableW = pageW - marginX * 2;
+
+      const taskMaxScores = model.taskMaxScores || [];
+      const totalMax = taskMaxScores.reduce((a, b) => a + (Number(b) > 0 ? Number(b) : 0), 0);
+      const { evaluatedRows, taskAverages, avgTotalScore, avgPercent } = computeReportRowsAndAverages(model);
+
+      const noW = 28;
+      const totalW = 58;
+      const pctW = 54;
+      const taskCount = taskMaxScores.length;
+      const taskW = taskCount > 0 ? Math.max(40, Math.min(66, Math.floor((usableW - noW - totalW - pctW - 140) / taskCount))) : 0;
+      const fioW = Math.max(120, usableW - noW - totalW - pctW - taskW * taskCount);
+
+      const colWidths = [noW, fioW, ...Array(taskCount).fill(taskW), totalW, pctW];
+      const colX = [];
+      let curX = marginX;
+      colWidths.forEach((w) => {
+        colX.push(curX);
+        curX += w;
+      });
+
+      const contentOps = [];
+      const addText = (x, y, text, font = 'F1', size = 8.5, align = 'left', maxWidth = null) => {
+        let str = toPdfSafeText(text);
+        if (maxWidth && maxWidth > 10) {
+          const approxCharW = size * 0.48;
+          const maxChars = Math.max(1, Math.floor(maxWidth / approxCharW));
+          if (str.length > maxChars) {
+            str = str.slice(0, Math.max(1, maxChars - 2)) + '..';
+          }
+        }
+        const approxWidth = str.length * size * 0.46;
+        let tx = x;
+        if (align === 'center' && maxWidth) {
+          tx = x + (maxWidth - approxWidth) / 2;
+        } else if (align === 'right' && maxWidth) {
+          tx = x + maxWidth - approxWidth - 4;
+        } else if (align === 'left') {
+          tx = x + 4;
+        }
+        contentOps.push(`BT /${font} ${size} Tf ${tx.toFixed(2)} ${y.toFixed(2)} Td (${escapePdfLiteral(str)}) Tj ET`);
+      };
+
+      const drawRect = (x, yBottom, w, h, fillRgb = null, strokeRgb = '0.15 0.15 0.15', lineW = 0.7) => {
+        contentOps.push(`${lineW} w`);
+        if (fillRgb) {
+          contentOps.push(`${fillRgb} rg`);
+        }
+        contentOps.push(`${strokeRgb} RG`);
+        contentOps.push(`${x.toFixed(2)} ${yBottom.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re ${fillRgb ? 'B' : 'S'}`);
+        contentOps.push(`0 0 0 rg`);
+      };
+
+      let y = topY;
+      addText(marginX, y - 11, `${model.bsbTitle} NATIJALARI TAHLILI JADVALI`, 'F2', 12.5, 'center', usableW);
+      y -= 15;
+
+      const metaLine = [
+        model.school ? `Maktab: ${model.school}` : '',
+        `Sinf: ${model.name}`,
+        `Fan: ${model.subject}`,
+        model.quarter ? `Chorak: ${model.quarter}` : '',
+        model.schoolYear ? `O'quv yili: ${model.schoolYear}` : '',
+        `Maks. ball: ${totalMax}`
+      ].filter(Boolean).join('  |  ');
+      addText(marginX, y - 8.5, metaLine, 'F1', 8.5, 'center', usableW);
+      y -= 17;
+
+      const headerH = 26;
+      const headerBottom = y - headerH;
+      const headers = [
+        { text: 'No', sub: '' },
+        { text: 'FIO', sub: '' },
+        ...taskMaxScores.map((m, i) => ({ text: `T${i + 1}`, sub: `(maks. ${m})` })),
+        { text: 'Jami ball', sub: '' },
+        { text: 'Foiz %', sub: '' }
+      ];
+
+      headers.forEach((h, idx) => {
+        drawRect(colX[idx], headerBottom, colWidths[idx], headerH, '0.94 0.96 0.98');
+        if (h.sub) {
+          addText(colX[idx], headerBottom + 15, h.text, 'F2', 7.6, 'center', colWidths[idx]);
+          addText(colX[idx], headerBottom + 5, h.sub, 'F1', 6.8, 'center', colWidths[idx]);
+        } else {
+          const align = idx === 1 ? 'left' : 'center';
+          addText(colX[idx], headerBottom + 9.5, h.text, 'F2', 8, align, colWidths[idx]);
+        }
+      });
+
+      y = headerBottom;
+
+      const sigReserve = 74;
+      const avgRowH = 17;
+      const availableForRows = Math.max(40, y - marginX - sigReserve - avgRowH);
+      const rowCount = Math.max(1, evaluatedRows.length);
+      const rowH = Math.max(13, Math.min(18, Math.floor(availableForRows / rowCount)));
+
+      evaluatedRows.forEach((r) => {
+        if (y - rowH < marginX + sigReserve + avgRowH) return;
+        const rBottom = y - rowH;
+        const textY = rBottom + Math.max(3.5, (rowH - 7.5) / 2);
+
+        const cells = [
+          String(r.no),
+          r.name,
+          ...taskMaxScores.map((_, tIdx) => {
+            const s = r.scores[tIdx];
+            return s === null || s === undefined || s === '' ? '-' : formatDecimalUz(s, 1);
+          }),
+          r.hasAnyScore ? formatDecimalUz(r.totalScore, 1) : '-',
+          r.percent !== null ? formatDecimalUz(r.percent, 1) + '%' : '-'
+        ];
+
+        cells.forEach((val, idx) => {
+          drawRect(colX[idx], rBottom, colWidths[idx], rowH, null);
+          const align = idx === 1 ? 'left' : 'center';
+          const font = (idx === 0 || idx >= taskCount + 2) ? 'F2' : 'F1';
+          addText(colX[idx], textY, val, font, 7.8, align, colWidths[idx]);
+        });
+
+        y = rBottom;
+      });
+
+      const avgBottom = y - avgRowH;
+      const avgTextY = avgBottom + 5;
+      const mergedFioNoW = noW + fioW;
+      drawRect(colX[0], avgBottom, mergedFioNoW, avgRowH, '0.89 0.91 0.94');
+      addText(colX[0], avgTextY, "O'rtacha", 'F2', 8, 'right', mergedFioNoW);
+
+      taskAverages.forEach((avg, tIdx) => {
+        const idx = 2 + tIdx;
+        drawRect(colX[idx], avgBottom, colWidths[idx], avgRowH, '0.89 0.91 0.94');
+        addText(colX[idx], avgTextY, avg !== null ? formatDecimalUz(avg, 1) : '-', 'F2', 7.8, 'center', colWidths[idx]);
+      });
+
+      const totIdx = 2 + taskCount;
+      const pctIdx = 3 + taskCount;
+      drawRect(colX[totIdx], avgBottom, colWidths[totIdx], avgRowH, '0.89 0.91 0.94');
+      addText(colX[totIdx], avgTextY, avgTotalScore !== null ? formatDecimalUz(avgTotalScore, 1) : '-', 'F2', 7.8, 'center', colWidths[totIdx]);
+
+      drawRect(colX[pctIdx], avgBottom, colWidths[pctIdx], avgRowH, '0.89 0.91 0.94');
+      addText(colX[pctIdx], avgTextY, avgPercent !== null ? formatDecimalUz(avgPercent, 1) + '%' : '-', 'F2', 7.8, 'center', colWidths[pctIdx]);
+
+      y = avgBottom - 16;
+
+      const sigs = model.signatures || {};
+      const sigLines = [
+        `O'qituvchi:${sigs.teacher ? ' ' + sigs.teacher : ''}`,
+        `Metod birlashma rahbari:${sigs.methodist ? ' ' + sigs.methodist : ''}`,
+        `O'IBDO' / Direktor o'rinbosari:${sigs.deputy ? ' ' + sigs.deputy : ''}`
+      ];
+
+      sigLines.forEach((roleText) => {
+        if (y < marginX + 6) return;
+        addText(marginX, y, roleText, 'F2', 9, 'left', usableW * 0.62);
+        addText(marginX + usableW * 0.55, y, '____________________ _______ (Imzo)', 'F1', 9, 'right', usableW * 0.45);
+        y -= 17;
+      });
+
+      const streamStr = contentOps.join('\n');
+      const streamBytes = new TextEncoder().encode(streamStr);
+
+      const objects = [
+        '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+        '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+        `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] ` +
+        `/Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n`,
+        '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n',
+        '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n'
+      ];
+
+      const headerPart = `6 0 obj\n<< /Length ${streamBytes.length} >>\nstream\n`;
+      const footerPart = `\nendstream\nendobj\n`;
+
+      const encoder = new TextEncoder();
+      const pdfHeader = encoder.encode('%PDF-1.4\n');
+      const parts = [pdfHeader];
+      const offsets = [0];
+      let currentOffset = pdfHeader.length;
+
+      for (let i = 0; i < objects.length; i++) {
+        offsets.push(currentOffset);
+        const b = encoder.encode(objects[i]);
+        parts.push(b);
+        currentOffset += b.length;
+      }
+
+      offsets.push(currentOffset);
+      const hBytes = encoder.encode(headerPart);
+      const fBytes = encoder.encode(footerPart);
+      parts.push(hBytes);
+      parts.push(streamBytes);
+      parts.push(fBytes);
+      currentOffset += hBytes.length + streamBytes.length + fBytes.length;
+
+      const xrefStart = currentOffset;
+      let xref = `xref\n0 ${objects.length + 2}\n0000000000 65535 f \n`;
+      for (let i = 1; i < offsets.length; i++) {
+        xref += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+      }
+      const trailer = `trailer\n<< /Size ${objects.length + 2} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+      parts.push(encoder.encode(xref));
+      parts.push(encoder.encode(trailer));
+
+      const totalLen = parts.reduce((acc, arr) => acc + arr.length, 0);
+      const out = new Uint8Array(totalLen);
+      let pos = 0;
+      for (const p of parts) {
+        out.set(p, pos);
+        pos += p.length;
+      }
+      return out;
+    }
+
+    function downloadReportPdf(customModel = null) {
+      const model = customModel || getActiveReportModel();
+      if (!model) return;
+      try {
+        const pdfBytes = buildBinaryPdfBytes(model);
+        const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+        const fileName = `${buildClassBsbBaseName(model)}.pdf`;
+        triggerDownload(blob, fileName);
+        showToast(`${fileName} yuklandi`);
+      } catch (err) {
+        showToast('PDF yaratishda xatolik yuz berdi', 'error');
+      }
+    }
+
+    function triggerPrintReport(customModel = null) {
+      const target = document.getElementById('report-sheet-container');
+      const prevHtml = target ? target.innerHTML : '';
+      if (customModel && target) {
+        target.innerHTML = buildOfficialSheetHtml(customModel);
+      }
+      window.print();
+      if (customModel && target && appState.activeView !== 'report') {
+        target.innerHTML = prevHtml;
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       CSV (UTF-8 BOM) VA NUSXALASH ("Baho" USTUNISIZ)
+       ------------------------------------------------------------------------ */
+    function buildCsvString(model) {
+      const { name, subject, bsbTitle, quarter, taskMaxScores, signatures } = model;
+      const { evaluatedRows, taskAverages, avgTotalScore, avgPercent } = computeReportRowsAndAverages(model);
+      const lines = [];
+
+      lines.push([`${bsbTitle} — ${name} (${subject}${quarter ? ', ' + quarter : ''})`]);
+      lines.push([
+        '№',
+        'FIO',
+        ...taskMaxScores.map((m, i) => `T${i + 1} (maks. ${m})`),
+        'Jami ball',
+        'Foiz %'
+      ]);
+
+      evaluatedRows.forEach((r) => {
+        lines.push([
+          r.no,
+          r.name,
+          ...taskMaxScores.map((_, tIdx) => {
+            const s = r.scores[tIdx];
+            return s === null || s === undefined || s === '' ? '' : formatDecimalUz(s, 1);
+          }),
+          r.hasAnyScore ? formatDecimalUz(r.totalScore, 1) : '',
+          r.percent !== null ? formatDecimalUz(r.percent, 1) + '%' : ''
+        ]);
+      });
+
+      lines.push([
+        '',
+        'O‘rtacha',
+        ...taskAverages.map((avg) => (avg !== null ? formatDecimalUz(avg, 1) : '')),
+        avgTotalScore !== null ? formatDecimalUz(avgTotalScore, 1) : '',
+        avgPercent !== null ? formatDecimalUz(avgPercent, 1) + '%' : ''
+      ]);
+
+      lines.push([]);
+      lines.push([`O‘qituvchi:${signatures?.teacher ? ' ' + signatures.teacher : ''}`, '____________________ _______ (Imzo)']);
+      lines.push([`Metod birlashma rahbari:${signatures?.methodist ? ' ' + signatures.methodist : ''}`, '____________________ _______ (Imzo)']);
+      lines.push([`O‘IBDO‘ / Direktor o‘rinbosari:${signatures?.deputy ? ' ' + signatures.deputy : ''}`, '____________________ _______ (Imzo)']);
+
+      return lines
+        .map((row) =>
+          row
+            .map((cell) => {
+              const str = String(cell ?? '');
+              return `"${str.replace(/"/g, '""')}"`;
+            })
+            .join(';')
+        )
+        .join('\r\n');
+    }
+
+    function downloadReportCsv(customModel = null) {
+      const model = customModel || getActiveReportModel();
+      if (!model) return;
+      const csvStr = buildCsvString(model);
+      const blob = new Blob(['\ufeff', csvStr], { type: 'text/csv;charset=utf-8;' });
+      const fileName = `${buildClassBsbBaseName(model)}.csv`;
+      triggerDownload(blob, fileName);
+      showToast(`${fileName} (UTF-8 BOM) yuklandi`);
+    }
+
+    function copyTextToClipboard(htmlFragment, plainText) {
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.ClipboardItem) {
+          const htmlBlob = new Blob([htmlFragment], { type: 'text/html' });
+          const textBlob = new Blob([plainText], { type: 'text/plain' });
+          const item = new ClipboardItem({ 'text/html': htmlBlob, 'text/plain': textBlob });
+          navigator.clipboard.write([item]).catch(() => {});
+        }
+      } catch (err) {
+        // execCommand zaxirasi ishlatiladi
+      }
+
+      const textarea = document.createElement('textarea');
+      textarea.value = plainText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        ok = document.execCommand('copy');
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    function copyReportForOffice(customModel = null) {
+      const model = customModel || getActiveReportModel();
+      if (!model) return;
+
+      const { name, subject, bsbTitle, quarter, taskMaxScores, signatures } = model;
+      const { evaluatedRows, taskAverages, avgTotalScore, avgPercent } = computeReportRowsAndAverages(model);
+
+      const tsvLines = [];
+      tsvLines.push(`${bsbTitle} — ${name} (${subject}${quarter ? ', ' + quarter : ''})`);
+      tsvLines.push(['№', 'FIO', ...taskMaxScores.map((m, i) => `T${i + 1} (maks. ${m})`), 'Jami ball', 'Foiz %'].join('\t'));
+
+      evaluatedRows.forEach((r) => {
+        tsvLines.push([
+          r.no,
+          r.name,
+          ...taskMaxScores.map((_, tIdx) => {
+            const s = r.scores[tIdx];
+            return s === null || s === undefined || s === '' ? '' : formatDecimalUz(s, 1);
+          }),
+          r.hasAnyScore ? formatDecimalUz(r.totalScore, 1) : '',
+          r.percent !== null ? formatDecimalUz(r.percent, 1) + '%' : ''
+        ].join('\t'));
+      });
+
+      tsvLines.push([
+        '',
+        'O‘rtacha',
+        ...taskAverages.map((avg) => (avg !== null ? formatDecimalUz(avg, 1) : '')),
+        avgTotalScore !== null ? formatDecimalUz(avgTotalScore, 1) : '',
+        avgPercent !== null ? formatDecimalUz(avgPercent, 1) + '%' : ''
+      ].join('\t'));
+
+      tsvLines.push('');
+      tsvLines.push(`O‘qituvchi:${signatures?.teacher ? ' ' + signatures.teacher : ''}\t____________________ _______ (Imzo)`);
+      tsvLines.push(`Metod birlashma rahbari:${signatures?.methodist ? ' ' + signatures.methodist : ''}\t____________________ _______ (Imzo)`);
+      tsvLines.push(`O‘IBDO‘ / Direktor o‘rinbosari:${signatures?.deputy ? ' ' + signatures.deputy : ''}\t____________________ _______ (Imzo)`);
+
+      const htmlFragment = `<div>${buildOfficialSheetHtml(model)}</div>`;
+      const copied = copyTextToClipboard(htmlFragment, tsvLines.join('\n'));
+      if (copied) {
+        showToast('Jadval Excel / Word uchun nusxalandi');
+      } else {
+        showToast('Nusxalashda xatolik yuz berdi', 'error');
+      }
+    }
+
+    /* ========================================================================
+       4-BO'LIM: SAQLANGAN BSB NUSXALARI VA JSON ZAXIRA / TIKLASH / TOZALASH
+       ======================================================================== */
+    function openSaveBsbModal() {
+      const cls = getActiveClass();
+      if (!cls) return;
+      const modal = document.getElementById('save-bsb-modal');
+      const titleInput = document.getElementById('snapshot-title-input');
+      const noteInput = document.getElementById('snapshot-note-input');
+      if (!modal || !titleInput) return;
+
+      titleInput.value = `${cls.name} ${cls.subject} — ${cls.bsbTitle}`;
+      if (noteInput) noteInput.value = '';
+      modal.classList.remove('hidden');
+      setTimeout(() => titleInput.focus(), 30);
+    }
+
+    function closeSaveBsbModal() {
+      const modal = document.getElementById('save-bsb-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function confirmSaveBsbSnapshot(event) {
+      event.preventDefault();
+      const cls = getActiveClass();
+      if (!cls) return;
+
+      const title = (document.getElementById('snapshot-title-input')?.value || '').trim() || `${cls.name} — ${cls.bsbTitle}`;
+      const note = (document.getElementById('snapshot-note-input')?.value || '').trim();
+
+      const snapshot = {
+        id: uid(),
+        title,
+        note,
+        savedAt: new Date().toLocaleString('uz-UZ'),
+        sourceClassId: cls.id,
+        name: cls.name,
+        subject: cls.subject,
+        bsbNumber: cls.bsbNumber,
+        bsbTitle: cls.bsbTitle,
+        quarter: cls.quarter,
+        schoolYear: cls.schoolYear,
+        school: cls.school,
+        taskMaxScores: [...cls.taskMaxScores],
+        students: cls.students.map((st) => ({
+          id: st.id,
+          name: st.name,
+          scores: [...(st.scores || [])]
+        })),
+        signatures: { ...appState.signatures }
+      };
+
+      appState.savedBsbs.unshift(snapshot);
+      saveState();
+      updateSavedBadgeCount();
+      closeSaveBsbModal();
+      if (appState.activeView === 'saved') {
+        renderSavedBsbsList();
+      }
+      showToast(`"${title}" saqlandi`);
+    }
+
+    function renderSavedBsbsList() {
+      const listEl = document.getElementById('saved-bsbs-list');
+      if (!listEl) return;
+
+      if (!Array.isArray(appState.savedBsbs) || appState.savedBsbs.length === 0) {
+        listEl.innerHTML = `
+          <div class="surface-card" style="grid-column:1/-1;padding:28px;text-align:center;">
+            <p style="margin:0 0 10px;font-size:15px;font-weight:700;">Hali saqlangan BSB nusxalari yo‘q</p>
+            <p style="margin:0 0 14px;font-size:13px;color:var(--text-muted);">
+              «Ball kiritish» bo‘limida «BSBni saqlash» tugmasini bosib nusxa yarating yoki JSON zaxiradan tiklang.
+            </p>
+            <button type="button" onclick="openSaveBsbModal()" class="btn btn-primary">+ Joriy BSBni saqlash</button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = appState.savedBsbs
+        .map((snap) => {
+          const totalMax = (snap.taskMaxScores || []).reduce((a, b) => a + (Number(b) > 0 ? Number(b) : 0), 0);
+          return `
+            <div class="surface-card" style="padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div>
+                <div style="font-size:11px;font-weight:700;color:var(--text-light);">${escapeHtml(snap.savedAt)}</div>
+                <h3 style="margin:4px 0 3px;font-size:16px;font-weight:800;">${escapeHtml(snap.title)}</h3>
+                <div style="font-size:12px;color:var(--text-muted);font-weight:600;">
+                  ${escapeHtml(snap.name)} • ${escapeHtml(snap.subject)} • ${escapeHtml(snap.bsbTitle)}
+                </div>
+                ${snap.note ? `<p style="margin:6px 0 0;font-size:12px;color:var(--text-muted);">${escapeHtml(snap.note)}</p>` : ''}
+                <div style="margin-top:10px;font-size:12px;color:var(--text-muted);">
+                  O‘quvchilar: <b>${(snap.students || []).length}</b> • Topshiriqlar: <b>${(snap.taskMaxScores || []).length}</b> • Maks: <b>${totalMax}</b>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;border-top:1px solid var(--border-color);">
+                <button type="button" onclick="openViewSavedBsbModal('${escapeHtml(snap.id)}')" class="btn btn-sm btn-primary">
+                  Ko‘rish
+                </button>
+                <button type="button" onclick="reloadSnapshotToClass('${escapeHtml(snap.id)}')" class="btn btn-sm btn-soft-indigo">
+                  Sinfga qaytarish
+                </button>
+                <button type="button" onclick="deleteSavedBsb('${escapeHtml(snap.id)}')" class="btn btn-sm btn-danger-outline">
+                  O‘chirish
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function openViewSavedBsbModal(snapId) {
+      const snap = appState.savedBsbs.find((s) => s.id === snapId);
+      if (!snap) return;
+      activeViewingSnapshotId = snap.id;
+
+      const modal = document.getElementById('view-saved-bsb-modal');
+      const titleEl = document.getElementById('view-saved-bsb-title');
+      const metaEl = document.getElementById('view-saved-bsb-meta');
+      const contentEl = document.getElementById('view-saved-bsb-content');
+
+      if (titleEl) titleEl.textContent = snap.title;
+      if (metaEl) metaEl.textContent = `Saqlangan vaqt: ${snap.savedAt}${snap.note ? ' • ' + snap.note : ''}`;
+      if (contentEl) contentEl.innerHTML = buildOfficialSheetHtml(snap);
+
+      document.getElementById('modal-reload-to-class-btn').onclick = () => {
+        reloadSnapshotToClass(snap.id);
+        closeViewSavedBsbModal();
+      };
+      document.getElementById('modal-download-xls-btn').onclick = () => downloadReportXls(snap);
+      document.getElementById('modal-download-csv-btn').onclick = () => downloadReportCsv(snap);
+      document.getElementById('modal-copy-btn').onclick = () => copyReportForOffice(snap);
+      document.getElementById('modal-print-btn').onclick = () => triggerPrintReport(snap);
+      document.getElementById('modal-pdf-btn').onclick = () => downloadReportPdf(snap);
+
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeViewSavedBsbModal() {
+      activeViewingSnapshotId = null;
+      const modal = document.getElementById('view-saved-bsb-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function reloadSnapshotToClass(snapId) {
+      const snap = appState.savedBsbs.find((s) => s.id === snapId);
+      if (!snap) return;
+
+      const restored = normalizeClass({
+        id: snap.sourceClassId || uid(),
+        name: snap.name,
+        subject: snap.subject,
+        bsbNumber: snap.bsbNumber,
+        bsbTitle: snap.bsbTitle,
+        quarter: snap.quarter,
+        schoolYear: snap.schoolYear,
+        school: snap.school,
+        taskMaxScores: snap.taskMaxScores,
+        students: snap.students
+      });
+
+      const idx = appState.classes.findIndex((c) => c.id === restored.id);
+      if (idx >= 0) {
+        appState.classes[idx] = restored;
+      } else {
+        appState.classes.push(restored);
+      }
+      appState.activeClassId = restored.id;
+      if (snap.signatures) {
+        appState.signatures = { ...snap.signatures };
+        syncSignatureInputs();
+      }
+      saveState();
+      switchView('workspace');
+      showToast(`"${snap.title}" sinfga qayta yuklandi`);
+    }
+
+    function deleteSavedBsb(snapId) {
+      openConfirmModal(
+        'Nusxani o‘chirish',
+        'Ushbu saqlangan BSB nusxasini o‘chirishni tasdiqlaysizmi?',
+        () => {
+          appState.savedBsbs = appState.savedBsbs.filter((s) => s.id !== snapId);
+          saveState();
+          updateSavedBadgeCount();
+          renderSavedBsbsList();
+          showToast('Saqlangan BSB o‘chirildi', 'info');
+        }
+      );
+    }
+
+    function resetAllDataConfirm() {
+      openConfirmModal(
+        'Barcha ma’lumotlarni tozalash',
+        'Barcha sinflar, ballar va saqlangan BSB arxivini o‘chirib, boshlang‘ich namuna sinfga qaytarishni tasdiqlaysizmi?',
+        () => {
+          const sample = createSampleClassData(1);
+          appState = {
+            activeView: 'classes',
+            activeClassId: sample.id,
+            classes: [sample],
+            savedBsbs: [],
+            signatures: { teacher: '', methodist: '', deputy: '' }
+          };
+          syncSignatureInputs();
+          saveState();
+          switchView('classes');
+          showToast('Barcha ma’lumotlar tozalandi', 'info');
+        }
+      );
+    }
+
+    /* ========================================================================
+       JSON ZAXIRA VA TIKLASH
+       ======================================================================== */
+    function exportBackupJson() {
+      const payload = {
+        app: 'BSB_Baholash_Tizimi',
+        version: 'v12',
+        exportedAt: new Date().toISOString(),
+        data: appState
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      triggerDownload(blob, `BSB_zaxira_${dateStamp}.json`);
+      showToast('JSON zaxira fayl yuklandi');
+    }
+
+    function triggerImportJson() {
+      const fileInput = document.getElementById('import-json-file');
+      if (fileInput) {
+        fileInput.value = '';
+        fileInput.click();
+      }
+    }
+
+    function handleImportJson(event) {
+      const file = event.target?.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(String(e.target?.result || ''));
+          const src = parsed?.data && Array.isArray(parsed.data.classes) ? parsed.data : parsed;
+          if (!src || !Array.isArray(src.classes)) {
+            showToast('Noto‘g‘ri JSON zaxira fayli', 'error');
+            return;
+          }
+
+          appState.classes = src.classes.map(normalizeClass);
+          appState.savedBsbs = Array.isArray(src.savedBsbs) ? src.savedBsbs : [];
+          appState.signatures = {
+            teacher: String(src.signatures?.teacher || ''),
+            methodist: String(src.signatures?.methodist || ''),
+            deputy: String(src.signatures?.deputy || '')
+          };
+          appState.activeClassId = appState.classes[0]?.id || null;
+          syncSignatureInputs();
+          saveState();
+          renderAll();
+          showToast('JSON zaxira muvaffaqiyatli tiklandi');
+        } catch (err) {
+          showToast('JSON faylni o‘qishda xatolik yuz berdi', 'error');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    /* ========================================================================
+       TASDIQLASH MODALI VA BOSHLANG'ICH ISHGA TUSHIRISH
+       ======================================================================== */
+    function openConfirmModal(title, message, onConfirm) {
+      pendingConfirmCallback = onConfirm;
+      const modal = document.getElementById('confirm-modal');
+      const titleEl = document.getElementById('confirm-modal-title');
+      const msgEl = document.getElementById('confirm-modal-message');
+      const okBtn = document.getElementById('confirm-modal-ok-btn');
+
+      if (titleEl) titleEl.textContent = title;
+      if (msgEl) msgEl.textContent = message;
+      if (okBtn) {
+        okBtn.onclick = () => {
+          const cb = pendingConfirmCallback;
+          closeConfirmModal();
+          if (typeof cb === 'function') cb();
+        };
+      }
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      pendingConfirmCallback = null;
+      const modal = document.getElementById('confirm-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape') {
+          closeConfirmModal();
+          closeSaveBsbModal();
+          closeViewSavedBsbModal();
+          const newClassPanel = document.getElementById('new-class-collapsible-card');
+          if (newClassPanel && newClassPanel.classList.contains('is-open')) {
+            toggleNewClassSection(false);
+          }
+        }
+      });
+
+      loadState();
+      switchView(appState.activeView || 'classes');
+    });
+  </script>
+</body>
+</html>
